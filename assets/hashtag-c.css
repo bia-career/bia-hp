@@ -1,0 +1,198 @@
+/* ===== ハッシュタグのページ（/hashtag/ の下）の見た目「案 C」2026-12（廣瀬さんの決定）。DESIGN-SPEC.md 19 章 =====
+   このファイルはハッシュタグのページだけが読む（site.css・header.css のあと）。会社（BIA）のページは今の青のまま
+   - 青は使わない。地 #F4F4F0（細かい点＋ライム・ピーチの大きな丸を薄く）、文字 #141414、コーラル #FF5C4D、ライム #C8F031、ピーチ #FFB4A8、イエロー #FFD84D、白
+   - 影は黒 #141414 のずらし影（ステッカーの形。ぼかさない）。上の波の画像は使わない
+   - ロゴ（C-1）は .htc-logo（この CSS）と assets/hashtag-mark.svg（# の形）の 2 か所だけで直せる */
+
+/* フォント：自分のサイトに置く（使う文字の分だけ。ライセンスは assets/fonts/Unbounded-OFL.txt・DelaGothicOne-OFL.txt） */
+@font-face{font-family:"Unbounded";src:url(/assets/fonts/unbounded-800-hashtag.woff2) format("woff2");font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:"Dela Gothic One";src:url(/assets/fonts/dela-gothic-one-hashtag.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+
+:root{
+  --c-ink:#141414; --c-bg:#F4F4F0; --c-coral:#FF5C4D; --c-lime:#C8F031; --c-peach:#FFB4A8; --c-yellow:#FFD84D;
+  --c-sub:#3A3A36;   /* 地の上の説明の文字（#F4F4F0 の上で 10:1） */
+  --c-muted:#57574F; /* 小さな文字（#F4F4F0 の上で 6.6:1） */
+  --c-dot:#D9D6CC;
+  /* site.css・header.css の色を、このページだけ入れ替える */
+  --navy:#141414; --ink:#141414; --sub:var(--c-sub); --muted:var(--c-muted); --bg:var(--c-bg); --bg2:var(--c-bg); --line:#141414; --chip:#fff;
+  --caret:var(--c-lime); --caret-on-white:var(--c-ink);
+  --grad-hash:linear-gradient(var(--c-coral),var(--c-coral));
+  --cta-grad:var(--c-coral); --cta-shadow:transparent;
+  --hd-navy:#141414; --hd-current:#141414;
+  --hd-shadow:3px 3px 0 #141414; --hd-top-shadow:3px 3px 0 #141414;
+}
+
+/* 地：細かい点の模様＋ライム（右上）・ピーチ（左）の大きな丸を薄く。大きな「#」の透かし */
+/* 丸は背景の中で描く（画面の外にはみ出さない＝横スクロールが出ない）。ライム：右上（直径 420px・55%）、ピーチ：左（直径 300px・45%） */
+body{color:var(--c-ink);background-color:var(--c-bg);
+  background-image:radial-gradient(circle 210px at calc(100% - 150px) 130px,rgba(200,240,49,.55) 209px,rgba(200,240,49,0) 210px),
+    radial-gradient(circle 150px at 110px 670px,rgba(255,180,168,.45) 149px,rgba(255,180,168,0) 150px),
+    radial-gradient(var(--c-dot) 1.4px,transparent 1.4px);
+  background-size:auto,auto,22px 22px;background-repeat:no-repeat,no-repeat,repeat}
+main,footer,.sticky-cta{position:relative;z-index:1}
+.hd{z-index:40}
+.alt{background:transparent}
+.wave{display:none}
+
+/* ===== ロゴ C-1：コーラルの丸いステッカーを -6° 傾け、中に太い # と白い点滅カーソル。右に「hashtag」（Unbounded 800）、下に小さく「ハッシュタグ」
+   大きさは font-size（--s）1 つで決まる（ヘッダー 25px・スマホ 19px・オープニングは大きく） ===== */
+.htc-logo{--s:25px;display:inline-flex;align-items:center;gap:.48em;font-size:var(--s);color:var(--c-ink);text-decoration:none;line-height:1}
+.htc-stk{display:inline-flex;align-items:center;gap:.16em;padding:.28em .6em .28em .52em;border-radius:999px;background:var(--c-coral);transform:rotate(-6deg);box-shadow:.16em .16em 0 var(--c-ink);flex:none}
+.htc-stk img{display:block;width:1.08em;height:1em;margin:0}
+.htc-cur{display:block;width:.12em;height:.88em;border-radius:2px;background:#fff;animation:htc-blink 1.05s steps(1) infinite}
+.htc-word{display:flex;flex-direction:column;gap:.12em}
+.htc-en{font-family:"Unbounded",sans-serif;font-weight:800;font-size:1.2em;line-height:1;letter-spacing:-.01em;white-space:nowrap}
+.htc-ja{font-family:"Noto Sans JP",sans-serif;font-size:.4em;font-weight:700;letter-spacing:.3em;opacity:.75;white-space:nowrap}
+@keyframes htc-blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){ .htc-cur,.htc-tagline .htc-cur{animation:none} }
+
+/* ===== ヘッダー（C-ヘッダー ①）：左にハッシュタグのロゴ、メニューは白・黒の縁と影、右端に小さな「運営 BIA」の札（押すと会社のトップ） ===== */
+.hd-ht .hd-brand{pointer-events:auto;padding-top:8px}
+.hd-ht .htc-logo{transition:font-size var(--hd-speed) ease,opacity var(--hd-speed) ease}
+.hd-scrolled .hd-ht .htc-logo{--s:21px}
+.hd-ht .htc-logo.is-faded{opacity:.15}
+.hd-on-dark .hd-ht .htc-logo{color:#fff}
+.hd-ht .hd-nav{margin-top:6px;background:#fff;border:2px solid var(--c-ink);box-shadow:3px 3px 0 var(--c-ink)}
+.hd-scrolled .hd-ht .hd-nav{margin-top:-2px}
+.hd-ht .hd-top.hd-ja{font-weight:400;font-size:14px}
+.hd-ht .hd-top:hover{background:#F4F4F0}
+.hd-ht .hd-top[aria-current="page"]{color:var(--c-ink);background:var(--c-lime)}
+.hd-ht .hd-cta,.hd-ht .hd-cta.btn-cta{min-height:42px;padding:0 20px;background:var(--c-coral);color:#fff;font-size:14px;font-weight:700;letter-spacing:0;box-shadow:4px 4px 0 var(--c-ink);filter:none;transform:none}
+.hd-ht .hd-cta.btn-cta::after{content:none}
+.hd-ht .hd-cta.btn-cta:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--c-ink);filter:none}
+.hd-ht .hd-right{display:flex;align-items:flex-start;gap:14px;pointer-events:none}
+.hd-ht .hd-right > *{pointer-events:auto}
+/* 運営 BIA の札（BIA のロゴは灰色・目立たない大きさ） */
+.htc-op{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:#fff;border:1.5px solid var(--c-ink);
+  font-family:"Noto Sans JP",sans-serif;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--c-ink);text-decoration:none;white-space:nowrap}
+.htc-op img{display:block;width:54px;height:auto;filter:grayscale(1) brightness(.2)}
+.htc-op:hover{background:#F4F4F0}
+.hd-ht .hd-right > .htc-op{margin-top:21px;transition:margin var(--hd-speed) ease}
+.hd-scrolled .hd-ht .hd-right > .htc-op{margin-top:13px}
+.hd-ht .hd-nav .htc-op{display:none}
+.hd a:focus-visible,.hd button:focus-visible{outline:3px solid var(--c-ink)}
+@media (max-width:959px){
+  .hd-ht .htc-logo{--s:19px}
+  .hd-scrolled .hd-ht .htc-logo{--s:17px}
+  .hd-ht .hd-brand{padding-top:6px}
+  .hd-ht .hd-right > .htc-op{display:none}
+  .hd-ht .hd-nav{border:2px solid var(--c-ink);box-shadow:4px 4px 0 var(--c-ink)}
+  .hd-ht .hd-nav .htc-op{display:inline-flex;align-self:center;margin:14px 0 6px}
+  .hd-ht .hd-cta{margin:10px 0 0}
+  .hd-ht .hd-menu{border:2px solid var(--c-ink);box-shadow:3px 3px 0 var(--c-ink)}
+  html.hd-open .hd-ht .hd-bar{background:rgba(20,20,20,.4)}
+}
+@media (prefers-reduced-motion:reduce){ .hd-ht .htc-logo{transition:none} }
+
+/* ===== ボタン：主＝コーラルの地・白い文字・黒のずらし影／副＝白の地・黒の縁と影 ===== */
+.btn{font-weight:700}
+.btn-cta,.btn-main,.pick-link .btn-cta{background:var(--c-coral);color:#fff;border:0;box-shadow:4px 4px 0 var(--c-ink);font-size:17px;font-weight:900;letter-spacing:.02em;filter:none;transition:transform .15s ease,box-shadow .15s ease}
+.btn-cta::after{content:none}
+.btn-cta:hover,.btn-main:hover{filter:none;transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--c-ink)}
+.btn-sub{background:#fff;color:var(--c-ink);border:2px solid var(--c-ink);box-shadow:4px 4px 0 var(--c-ink);transition:transform .15s ease,box-shadow .15s ease}
+.btn-sub:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--c-ink)}
+.pick-link .btn{color:#fff}
+@media (prefers-reduced-motion:reduce){ .btn-cta,.btn-main,.btn-sub{transition:none} .btn-cta:hover,.btn-main:hover,.btn-sub:hover{transform:none} }
+
+/* ===== ファーストビュー（/hashtag/） ===== */
+.hero{background:transparent;overflow:hidden}
+.hero::after{content:"#";position:absolute;right:31%;bottom:40px;font-family:"Dela Gothic One",sans-serif;font-size:220px;line-height:1;color:var(--c-ink);opacity:.05;pointer-events:none;z-index:0}
+.hero .wrap{padding-top:56px}
+.hero .wrap > *{position:relative;z-index:1}
+/* タグライン「#自分で決める」：ライムのステッカー＋点滅カーソル */
+.htc-tagline{display:inline-flex;align-items:center;transform:rotate(-3deg);border-radius:999px;padding:8px 20px;font-family:"Dela Gothic One",sans-serif;font-size:22px;line-height:1.2;background:var(--c-lime);color:var(--c-ink);box-shadow:3px 3px 0 var(--c-ink)}
+.htc-tagline .htc-cur{width:3px;height:20px;margin-left:4px;background:var(--c-ink)}
+.htc-desc{margin:14px 0 0;font-size:13px;font-weight:700;color:var(--c-sub)}
+.hero h1{margin-top:26px;font-size:clamp(34px,3.6vw,50px);letter-spacing:1px}
+.hero h1 .g-hash,.g-hash{background:none;-webkit-text-fill-color:currentColor;color:var(--c-coral)}
+.hero .lead{color:var(--c-ink);font-size:17px}
+.hero p.body{color:var(--c-sub)}
+.chip{background:#fff;border:1.5px solid var(--c-ink);color:var(--c-ink);font-weight:700}
+/* 右の「たとえば、こんな #」：白い札・黒の縁と 8px の影。例は色違いのステッカーを少しずつ傾けて並べる
+   コーラルの上の小さな文字は黒（白だと 3.05:1 で 4.5 に届かないため。黒なら 6.0:1） */
+.typing-card{background:#fff;border:2px solid var(--c-ink);border-radius:32px;box-shadow:8px 8px 0 var(--c-ink)}
+.typing-card > p:first-child{color:var(--c-sub) !important}
+.typing{background:var(--c-ink)}
+.typing .caret{background:var(--c-lime)}
+.pick-box{gap:14px 10px;padding:4px 4px 6px}
+.pick-box .tag{border:0;font-weight:800;box-shadow:3px 3px 0 var(--c-ink);transition:transform .15s ease}
+.pick-box .tag:nth-child(8n+1){background:var(--c-coral);color:var(--c-ink);transform:rotate(-4deg)}
+.pick-box .tag:nth-child(8n+2){background:var(--c-lime);color:var(--c-ink);transform:rotate(3deg)}
+.pick-box .tag:nth-child(8n+3){background:var(--c-ink);color:#fff;transform:rotate(-2deg);box-shadow:3px 3px 0 var(--c-coral)}
+.pick-box .tag:nth-child(8n+4){background:#fff;color:var(--c-ink);border:2px solid var(--c-ink);transform:rotate(4deg)}
+.pick-box .tag:nth-child(8n+5){background:var(--c-peach);color:var(--c-ink);transform:rotate(-3deg)}
+.pick-box .tag:nth-child(8n+6){background:var(--c-yellow);color:var(--c-ink);transform:rotate(2deg)}
+.pick-box .tag:nth-child(8n+7){background:var(--c-coral);color:var(--c-ink);transform:rotate(-4deg)}
+.pick-box .tag:nth-child(8n+8){background:var(--c-lime);color:var(--c-ink);transform:rotate(3deg)}
+.pick-box .tag.tag-pick:hover{transform:rotate(0) translate(-1px,-1px)}
+.pick-box .tag[aria-pressed="true"]{outline:3px solid var(--c-ink);outline-offset:2px}
+.tag-pick:focus-visible{outline:3px solid var(--c-ink)}
+.pick-link a{color:var(--c-ink)}
+@media (prefers-reduced-motion:reduce){ .pick-box .tag{transition:none} }
+
+/* ===== 見出し・カード・タグなど（全ページ） ===== */
+.sec-head .en-big,.page-hero .en-big{color:var(--c-ink)}
+.sec-head h2{color:var(--c-ink)}
+.circle-link{border:2px solid var(--c-ink);color:var(--c-ink);box-shadow:2px 2px 0 var(--c-ink)}
+.circle-link:hover{background:var(--c-coral);color:#fff}
+.tag{background:#fff;border:2px solid var(--c-ink);color:var(--c-ink);box-shadow:2px 2px 0 var(--c-ink);text-decoration:none}
+.card,.faq details,.job-dl,.filters{background:#fff;border:2px solid var(--c-ink);box-shadow:6px 6px 0 var(--c-ink)}
+.card.line{border:2px solid var(--c-ink)}
+.faq details{box-shadow:4px 4px 0 var(--c-ink)}
+.faq summary::after{color:var(--c-coral)}
+.job-card:hover{box-shadow:8px 8px 0 var(--c-ink)}
+.job-dl dt{background:#FAFAF6}
+.job-dl dt,.job-dl dd{border-bottom-color:#D9D6CC}
+.tag-btn[aria-pressed="true"]{background:var(--c-ink);color:#fff}
+.take .take-no{color:var(--c-ink);display:inline-block;align-self:flex-start;padding:2px 10px;border-radius:999px;background:var(--c-lime);font-size:14px}
+.page-hero .lead{color:var(--c-ink)}
+.about-h3{color:var(--c-ink)}
+a.more-link{color:var(--c-ink)}
+/* ほかの転職支援との違い：左はグレー、右（ハッシュタグ）は白い札・黒の縁と影 */
+.cmp-other{background:#E9E8E1;color:#3A3A36}
+.cmp-other h4{color:#2A2A27}
+.cmp-other .cmp-label{background:#fff;color:#3A3A36}
+.cmp-ht{background:#fff;border:2px solid var(--c-ink);box-shadow:8px 8px 0 var(--c-ink);color:var(--c-ink)}
+.cmp-ht h4{color:var(--c-ink)}
+.cmp-ht .cmp-label{background:var(--c-lime);color:var(--c-ink)}
+.cmp-mid span{border:2px solid var(--c-ink);background:#fff;color:var(--c-ink)}
+.cmp-steps li:not(:last-child)::after{background:#141414;opacity:.25}
+.cmp-no{border:2px solid var(--c-ink);color:var(--c-ink)}
+.cmp-ht .cmp-no{background:var(--c-coral);color:var(--c-ink);border-color:var(--c-ink);font-weight:700}
+.cmp-steps p{color:var(--c-sub)}
+.cmp-steps-sm .cmp-no{border-color:#8A8A80;color:#3A3A36}
+/* ページの上の小さなロゴ（求人・よくある質問など） */
+.ht-mini .htc-logo{--s:16px}
+.page-hero .wrap{padding-top:64px}
+
+/* ===== フッター：黒の地・白い文字（ロゴは白抜き）。「運営：株式会社ビア（有料職業紹介 13-ユ-315626）」は今のまま ===== */
+footer{background:var(--c-ink);color:#E6E4DC}
+footer .htc-logo{--s:18px;color:#fff}
+footer .htc-logo .htc-stk{box-shadow:.16em .16em 0 #fff}
+.ft-nav,.ft-nav a,.ft-h small{color:#E6E4DC}
+
+/* スマホの下の「無料でキャリア相談」 */
+@media (max-width:767px){
+  .sticky-cta{background:rgba(244,244,240,.94);border-top:2px solid var(--c-ink)}
+  .hero .wrap{padding-top:40px}
+  .htc-tagline{font-size:19px;padding:7px 16px}
+  .htc-tagline .htc-cur{height:17px}
+  .hero::after{font-size:150px;right:4%;bottom:auto;top:420px}
+  body{background-image:radial-gradient(circle 150px at calc(100% - 40px) 60px,rgba(200,240,49,.55) 149px,rgba(200,240,49,0) 150px),
+    radial-gradient(circle 110px at 20px 760px,rgba(255,180,168,.45) 109px,rgba(255,180,168,0) 110px),
+    radial-gradient(var(--c-dot) 1.4px,transparent 1.4px)}
+  .card,.job-dl,.filters{box-shadow:4px 4px 0 var(--c-ink)}
+  .typing-card{box-shadow:6px 6px 0 var(--c-ink)}
+  .pick-box{padding:6px 6px 8px}
+}
+
+/* ===== オープニング（assets/intro.js）：地の色を #F4F4F0 に。ロゴ C-1 を真ん中に大きく出して「hashtag」を打ち、ヘッダーのロゴへ動く ===== */
+html.intro-on body::before{background:var(--c-bg)}
+.intro{background:var(--c-bg)}
+.intro-logo{position:fixed;left:50%;top:50%;transform-origin:0 0;opacity:0;transition:opacity .4s ease}
+.intro-in .intro-logo{opacity:1}
+.intro-logo .htc-logo{--s:52px}
+.intro-logo .htc-ja{opacity:0;transition:opacity .3s ease}
+.intro-typed .intro-logo .htc-ja{opacity:.75}
+.intro-fly .intro-logo{transition:transform .6s cubic-bezier(.4,0,.2,1)}
+@media (max-width:767px){ .intro-logo .htc-logo{--s:36px} }
