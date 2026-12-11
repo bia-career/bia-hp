@@ -116,13 +116,13 @@ main,footer,.sticky-cta{position:relative;z-index:1}
 .typing .caret{background:var(--c-lime)}
 .pick-box{gap:14px 10px;padding:4px 4px 6px}
 .pick-box .tag{border:0;font-weight:800;box-shadow:3px 3px 0 var(--c-ink);transition:transform .15s ease}
-.pick-box .tag:nth-child(8n+1){background:var(--c-coral);color:var(--c-ink);transform:rotate(-4deg)}
+.pick-box .tag:nth-child(8n+1){background:var(--c-coral);color:#fff;transform:rotate(-4deg)}
 .pick-box .tag:nth-child(8n+2){background:var(--c-lime);color:var(--c-ink);transform:rotate(3deg)}
 .pick-box .tag:nth-child(8n+3){background:var(--c-ink);color:#fff;transform:rotate(-2deg);box-shadow:3px 3px 0 var(--c-coral)}
 .pick-box .tag:nth-child(8n+4){background:#fff;color:var(--c-ink);border:2px solid var(--c-ink);transform:rotate(4deg)}
 .pick-box .tag:nth-child(8n+5){background:var(--c-peach);color:var(--c-ink);transform:rotate(-3deg)}
 .pick-box .tag:nth-child(8n+6){background:var(--c-yellow);color:var(--c-ink);transform:rotate(2deg)}
-.pick-box .tag:nth-child(8n+7){background:var(--c-coral);color:var(--c-ink);transform:rotate(-4deg)}
+.pick-box .tag:nth-child(8n+7){background:var(--c-coral);color:#fff;transform:rotate(-4deg)}
 .pick-box .tag:nth-child(8n+8){background:var(--c-lime);color:var(--c-ink);transform:rotate(3deg)}
 .pick-box .tag.tag-pick:hover{transform:rotate(0) translate(-1px,-1px)}
 .pick-box .tag[aria-pressed="true"]{outline:3px solid var(--c-ink);outline-offset:2px}
