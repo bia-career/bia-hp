@@ -173,7 +173,7 @@ a.more-link{color:var(--c-ink)}
 .cmp-steps p{color:var(--c-sub)}
 .cmp-steps-sm .cmp-no{border-color:#8A8A80;color:#3A3A36}
 /* ページの上の小さなロゴ（求人・よくある質問など） */
-.ht-mini .htc-logo{--s:16px}
+/* 下のページの見出しの上の小さなロゴ（.ht-mini）は 2026-12-13 C-539 でなくした（左上に常にロゴがあり重なるため） */
 .page-hero .wrap{padding-top:64px}
 
 /* ===== フッター：黒の地・白い文字（ロゴは白抜き）。「運営：株式会社ビア（有料職業紹介 13-ユ-315626）」は今のまま ===== */

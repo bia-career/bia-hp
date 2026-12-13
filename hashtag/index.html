@@ -221,9 +221,8 @@
       box.setAttribute('aria-label','ハッシュタグの例：'+picked);
       if (link) {
         link.hidden=false;
-        var has=(typeof JOBS!=='undefined') && JOBS.some(function(j){ return j.tags.indexOf(picked)>=0; });
-        if (has) link.innerHTML='<a href="/hashtag/jobs.html?tag='+encodeURIComponent(picked)+'">#'+escapeHtml(picked)+' の求人を見る →</a>';
-        else link.innerHTML='<span class="pick-none">このハッシュタグに合う求人は、非公開の求人も含めて面談でご紹介します。</span><a class="btn btn-main btn-cta" href="'+escapeHtml(bookingHref('pick'))+'" data-booking="pick">無料でキャリア相談する</a>';
+        // 求人にはハッシュタグを付けない（C-540）ので、押したハッシュタグは面談でご紹介する形だけ
+        link.innerHTML='<span class="pick-none">このハッシュタグに合う求人は、非公開の求人も含めて面談でご紹介します。</span><a class="btn btn-main btn-cta" href="'+escapeHtml(bookingHref('pick'))+'" data-booking="pick">無料でキャリア相談する</a>';
       }
       if (reduce) resumeAt=Date.now()+5000;
     });
