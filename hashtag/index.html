@@ -78,9 +78,7 @@
           <svg class="hash" viewBox="0 0 40 40" width="24" height="24" aria-hidden="true"><g stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none"><line x1="17" y1="6" x2="13" y2="34"/><line x1="28" y1="6" x2="24" y2="34"/><line x1="8" y1="15" x2="34" y2="15"/><line x1="6" y1="25" x2="32" y2="25"/></g></svg>
           <span id="typed">20代で年収1000万</span><span class="caret" aria-hidden="true"></span>
         </div>
-        <div class="pick-box">
-          <button type="button" class="tag tag-pick" aria-pressed="false" data-word="20代で年収1000万">#20代で年収1000万</button><button type="button" class="tag tag-pick" aria-pressed="false" data-word="旅するように働く">#旅するように働く</button><button type="button" class="tag tag-pick" aria-pressed="false" data-word="子どもとの時間を大切に">#子どもとの時間を大切に</button><button type="button" class="tag tag-pick" aria-pressed="false" data-word="30歳で独立">#30歳で独立</button><button type="button" class="tag tag-pick" aria-pressed="false" data-word="好きなことを仕事に">#好きなことを仕事に</button><button type="button" class="tag tag-pick" aria-pressed="false" data-word="世界を相手に働く">#世界を相手に働く</button><button type="button" class="tag tag-pick" aria-pressed="false" data-word="地元に恩返し">#地元に恩返し</button><button type="button" class="tag tag-pick" aria-pressed="false" data-word="人生の選択肢を増やす">#人生の選択肢を増やす</button>
-        </div>
+        <div class="pick-box"><!-- 例の札は下の script の words（1 か所）から作る（C-538） --></div>
         <p class="pick-link" aria-live="polite" hidden><a href="/hashtag/jobs.html">求人を見る →</a></p>
       </div>
     </div>
@@ -105,8 +103,8 @@
     <div class="sec-head"><p class="en-big" aria-hidden="true">ABOUT</p><h2>ハッシュタグとは</h2></div>
     <div style="display:flex;flex-wrap:wrap;gap:40px">
       <p style="flex:999 1 520px;margin:0;font-size:17px;color:var(--sub)">ハッシュタグは、求人を紹介するだけの<wbr>転職支援ではありません。面談であなたの<wbr>「#」――<span class="nw">5 年後・10 年後</span>に<wbr>叶えたい未来――を<wbr>一緒に言葉にし、そこから<wbr>キャリアを設計します。# の先に<wbr>何を書くかは、あなたが決める。私たちは、その言葉が<wbr>本当になる会社選びを<wbr>最後まで支えます。</p>
-      <div style="flex:1 1 300px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start">
-        <span class="tag">#好きなことを仕事に</span><span class="tag">#30歳で独立</span><span class="tag">#人生の選択肢を増やす</span>
+      <div id="about-tags" style="flex:1 1 300px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start">
+        <!-- 札は下の script の words から 3 つ（C-538） --><span class="tag">#30歳で独立</span><span class="tag">#世界を相手に働く</span><span class="tag">#地元に恩返し</span>
       </div>
     </div>
     <h3 class="about-h3">ほかの転職支援との違い</h3>
@@ -197,7 +195,12 @@
 <script>
 // ハッシュタグの例を 1 文字ずつ打って消す。下の例を押すと、そのハッシュタグを打ち込み、5 秒たったら自動に戻る
 (function(){
-  var words=['20代で年収1000万','旅するように働く','子どもとの時間を大切に','30歳で独立','好きなことを仕事に','世界を相手に働く','地元に恩返し','人生の選択肢を増やす'], i=0, n=0, del=false, hold=0;
+  // 例のハッシュタグ 8 つ（2026-12-13 廣瀬さんの決定・C-538）。直すのはここ 1 か所だけ：上の打ち込み・下の札・「ハッシュタグとは」の札（ABOUT_PICK の番号）がここから作られる
+  var words=['20代で年収1000万','家族と過ごす夕方','仲間と笑う月曜日','旅するように働く','30歳で独立','世界を相手に働く','地元に恩返し','推しに全力で使える給料'], i=0, n=0, del=false, hold=0;
+  var ABOUT_PICK=[4,5,6];
+  function escW(t){ return String(t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  document.querySelector('.pick-box').innerHTML=words.map(function(w){ return '<button type="button" class="tag tag-pick" aria-pressed="false" data-word="'+escW(w)+'">#'+escW(w)+'</button>'; }).join('');
+  var at=document.getElementById('about-tags'); if (at) at.innerHTML=ABOUT_PICK.map(function(k){ return '<span class="tag">#'+escW(words[k])+'</span>'; }).join('');
   var el=document.getElementById('typed'), box=el.closest('.typing');
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var picked=null, pickN=0, resumeAt=0;
