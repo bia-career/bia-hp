@@ -47,7 +47,11 @@ a.co-svc.rc-svc-link:focus-visible{outline:3px solid #0093E9;outline-offset:3px}
 .rc-svc-arw{position:absolute;right:32px;bottom:20px;font-size:24px;line-height:1;color:#1D262E;transition:transform .3s ease}
 a.co-svc.rc-svc-link:hover .rc-svc-arw{transform:translateX(4px)}
 /* こだわりのワーク＆ライフ環境 */
-.rc-env{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}
+/* 5 つ（C-543）：3＋2 に並べると説明文が 3〜4 行になるので、働く魅力と同じ 1 列（番号は左）。説明文は PC で 1〜2 行 */
+.rc-env{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.rc-env > li{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:24px;align-items:start}
+.rc-env > li > .rc-no{grid-row:1 / span 2;min-width:1.6em;font-size:28px;line-height:1.2;letter-spacing:1px}
+.rc-env > li > h4{margin-top:0}
 .rc-env h4{font-size:19px}
 /* オフィスの写真（ギャラリー）：パソコンは 2 列、スマホは横にすべらせる */
 .rc-gallery{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -61,7 +65,7 @@ a.co-svc.rc-svc-link:hover .rc-svc-arw{transform:translateX(4px)}
 }
 /* 数字から見るカルチャー */
 .rc-asof{display:inline-block;margin:0 0 16px;padding:6px 14px;border-radius:10px;background:#fff;border:1px solid var(--line);font-size:13px;color:var(--muted)}
-.rc-nums{display:grid;gap:16px;grid-template-columns:repeat(5,minmax(0,1fr))}
+.rc-nums{display:grid;gap:16px;grid-template-columns:repeat(4,minmax(0,1fr))}
 .rc-num{display:flex;align-items:baseline;gap:6px;margin:0 0 4px}
 .rc-num .en{font-weight:600;font-size:44px;line-height:1.1;color:var(--navy)}
 .rc-num .rc-pre{font-size:15px;font-weight:700;color:var(--navy)}
@@ -116,8 +120,7 @@ a.co-svc.rc-svc-link:hover .rc-svc-arw{transform:translateX(4px)}
 
 /* タブレット・スマホ */
 @media (max-width:1099px){
-  .rc-nums{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .rc-env{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rc-nums{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:860px){
   .fv-copy{padding:72px 16px 32px}
@@ -131,6 +134,10 @@ a.co-svc.rc-svc-link:hover .rc-svc-arw{transform:translateX(4px)}
   /* 働く魅力（C-541）：スマホでは番号を上に置き、説明文の幅を広く取る（文字は小さくしない） */
   .rc-appeal li{flex-direction:column;gap:2px}
   .rc-appeal .rc-no{font-size:22px}
+  /* WORK STYLE（C-543）：スマホは働く魅力と同じく番号を上に */
+  .rc-env > li{grid-template-columns:minmax(0,1fr)}
+  .rc-env > li > .rc-no{grid-row:auto;font-size:22px}
+  .rc-env > li > h4{margin-top:2px}
 }
 @media (max-width:767px){
   .rc-nums{grid-template-columns:repeat(2,minmax(0,1fr))}
