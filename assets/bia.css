@@ -5,7 +5,7 @@
 .fv-copy{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:clamp(80px,8.5vw,136px) 24px 56px}
 .co-en{margin:0 0 14px;font-family:Poppins,sans-serif;font-weight:500;font-size:14px;letter-spacing:3px;color:var(--muted)}
 /* 一番上：パーパス「人生に、#を。」を大きく（# はグラデーション）→ ハッシュタグ 3 つ → 添える文（文は assets/philosophy.js。2026-11） */
-.co-purpose{margin:0;font-size:clamp(38px,6.8vw,88px);font-weight:900;line-height:1.25;letter-spacing:1px;color:var(--navy)}
+.co-purpose{margin:0;font-size:clamp(40px,7.4vw,96px);font-weight:900;line-height:1.25;letter-spacing:1px;color:var(--navy)}
 .co-purpose-tags{margin-top:28px}
 .co-purpose-tags .tag{height:36px;padding:0 16px;font-size:14px}
 .co-purpose-text{margin:18px 0 0;font-size:clamp(16px,1.6vw,19px);font-weight:700;line-height:1.7;color:var(--navy)}

@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* 会社概要（BIA）のページ。波・ロゴ → パーパス（文は assets/philosophy.js）から始まる */
+/* 会社概要（BIA）のページ。波・ロゴ → 会社概要（表＋所在地の地図の絵）だけ（2026-12-13：パーパス・事業内容は消した） */
 :root{--navy:#1D262E;--caret:#6FD6E6;--caret-on-white:#0093E9;--ink:#1D262E;--sub:#4A5560;--muted:#5F6B76;--bg2:#F3F6F8;--line:#E3EAEF;
   --g-text:linear-gradient(90deg,#0093E9 0%,#87E1E1 100%)}
 *{box-sizing:border-box}
@@ -101,10 +101,36 @@ body{background:#F4F6F8}
   .sticky-cta .btn-main{display:flex;width:100%;min-height:52px;align-items:center;justify-content:center;border-radius:999px;background:var(--navy);color:#fff;font-weight:700;text-decoration:none}
   body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 }
+
+/* 会社概要＋地図の絵（2026-12-13） */
+.co-sec{padding-top:clamp(120px,12vw,160px)}
+.co-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.co-grid dl.co{align-self:start;grid-template-columns:auto 1fr}
+.co-grid dl.co dt{white-space:nowrap}
+.co-map{margin:0;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.co-map-art{position:relative;flex:1;min-height:300px}
+.co-map-art > svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cm-green{fill:#CDEFEA;opacity:.9}
+.cm-blocks rect{fill:#fff;opacity:.85}
+.cm-roads path{fill:none;stroke:#fff;stroke-width:12;stroke-linecap:round}
+.cm-route{fill:none;stroke:#1D262E;stroke-width:2.4;stroke-dasharray:2 8;stroke-linecap:round;opacity:.55}
+.cm-pulse{fill:#6FB6EA;opacity:.35;transform-origin:0 0;animation:cmPulse 2.4s ease-out infinite}
+@keyframes cmPulse{0%{transform:scale(.4);opacity:.45}100%{transform:scale(2.6);opacity:0}}
+.cm-en{position:absolute;left:18px;bottom:14px;margin:0;font-family:Poppins,sans-serif;font-weight:600;font-size:12px;letter-spacing:3px;color:rgba(29,38,46,.6)}
+.cm-n{position:absolute;right:16px;bottom:14px;display:flex;flex-direction:column;align-items:center;width:30px;padding:5px 0 6px;border-radius:999px;background:rgba(255,255,255,.92);font-family:Poppins,sans-serif;font-size:10px;font-weight:600;line-height:1;color:var(--navy)}
+.cm-n svg{display:block;width:16px;height:16px;margin-top:2px}.cm-n b{font-weight:600}
+.co-map-chip{position:absolute;left:16px;top:16px;margin:0;display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 12px;border-radius:999px;background:#fff;box-shadow:0 6px 20px rgba(0,114,184,.14);font-size:13px;font-weight:700;color:var(--navy)}
+.co-map-chip img{display:block;width:50px;height:auto}
+.co-map figcaption{padding:22px 24px 24px;border-top:1px solid var(--line)}
+.co-map-en{margin:0;font-family:Poppins,sans-serif;font-weight:600;font-size:12px;letter-spacing:3px;color:#0070B8}
+.co-map-addr{margin:6px 0 0;font-size:15px;font-weight:700;line-height:1.7;color:var(--navy)}
+.co-map-btn{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:10px 20px;border-radius:999px;border:1.5px solid var(--navy);font-size:14px;font-weight:700;color:var(--navy);text-decoration:none;transition:background .2s,color .2s}
+.co-map-btn:hover{background:var(--navy);color:#fff}
+@media (prefers-reduced-motion: reduce){.cm-pulse{animation:none;opacity:0}}
+@media (max-width:960px){.co-grid{grid-template-columns:1fr}.co-map-art{min-height:260px}}
+@media (max-width:860px){.co-grid dl.co{grid-template-columns:1fr}.co-grid dl.co dt{white-space:normal}}
 </style>
 <link rel="stylesheet" href="/assets/header.css">
-<link rel="stylesheet" href="/assets/svc-card.css">
-<link rel="stylesheet" href="/assets/philosophy.css">
 </head>
 <body>
 <div class="fv">
@@ -130,48 +156,64 @@ body{background:#F4F6F8}
 </div>
 <main>
 <h1 class="sr">会社概要</h1>
-<section id="purpose" style="padding-top:clamp(120px,12vw,160px)">
-  <div class="wrap">
-    <div class="sec-head"><p class="en-big" aria-hidden="true">PURPOSE</p><h2>パーパス</h2></div>
-    <!-- パーパスの文は assets/philosophy.js（全サイトで 1 か所）。前の長い説明の文は 2026-11 に消した -->
-    <div class="philo-lg">
-      <p class="philo-h" data-philo="purpose" data-philo-hash>人生に、<span class="hash-r"><span class="g-hash">#</span><span class="hash-ruby" aria-hidden="true">ハッシュタグ</span></span>を。</p>
-      <p class="philo-tags" data-philo="purpose-tags"><span class="tag">#家族と過ごす夕方</span><span class="tag">#仲間と笑う月曜日</span><span class="tag">#旅するように働く</span></p>
-      <p class="philo-t" data-philo="purpose-text">人生に#があると、働くことは物語になる。</p>
-    </div>
-  </div>
-</section>
-<section id="service" class="alt">
-  <div class="wrap">
-    <div class="sec-head"><p class="en-big" aria-hidden="true">SERVICE</p><h2>事業内容</h2></div>
-    <!-- 事業は「ハッシュタグ」1 つ（求職者向け・企業向けの両方を持つ）。大きなカード 1 枚に、入口を 2 つ -->
-    <div class="co-svc card">
-      <div class="co-svc-head">
-        <span class="co-svc-logo" role="img" aria-label="hashtag（ハッシュタグ）"><span class="htc-stk" aria-hidden="true"><img src="/assets/hashtag-mark.svg" alt="" width="27" height="25"><span class="htc-cur"></span></span><span class="htc-word" aria-hidden="true"><span class="htc-en">hashtag</span><span class="htc-ja">ハッシュタグ</span></span></span>
-        <div>
-          <h3>ハッシュタグ<span>新卒・20代の就職・転職支援／人材紹介・採用コンサルティング</span></h3>
-          <p>求職者の「叶えたい未来」と、企業の採用をつなぐサービスです。新卒・第二新卒・既卒・フリーターの方にはキャリア設計から始める就職・転職支援を、企業には人材紹介・採用コンサルティングを行います。</p>
-        </div>
-      </div>
-      <div class="co-svc-doors">
-        <a href="/hashtag/"><span class="co-biz-label" lang="en">FOR JOB SEEKERS</span><strong>求職者の方</strong><span>新卒・20代の就職・転職支援</span><span class="co-door-arw" aria-hidden="true">→</span></a>
-        <a href="/corp.html"><span class="co-biz-label" lang="en">FOR BUSINESS</span><strong>企業の方</strong><span>人材紹介・採用コンサルティング</span><span class="co-door-arw" aria-hidden="true">→</span></a>
-      </div>
-    </div>
-  </div>
-</section>
-<section id="company">
+<section id="company" class="co-sec">
   <div class="wrap">
     <div class="sec-head"><p class="en-big" aria-hidden="true">COMPANY</p><h2>会社概要</h2></div>
-    <dl class="co">
-      <dt>企業名</dt><dd>株式会社ビア</dd>
-      <dt>代表者名</dt><dd>大塚 一樹</dd>
-      <dt>設立</dt><dd>2021年8月10日</dd>
-      <dt>資本金</dt><dd>5,000,000円</dd>
-      <dt>所在地［本社］</dt><dd>〒160-0023 東京都新宿区西新宿3-9-7 フロンティア新宿タワーオフィス3F</dd>
-      <dt>有料職業紹介 許可番号</dt><dd>13-ユ-315626</dd>
-      <dt>メールアドレス</dt><dd>info@bia-career.com</dd>
-    </dl>
+    <!-- 2026-12-13：パーパス・事業内容は消して、会社概要だけに（会社のトップとほぼ同じになるため）。さみしくならないよう、右に所在地の地図（絵）を置く -->
+    <div class="co-grid">
+      <dl class="co">
+        <dt>企業名</dt><dd>株式会社ビア</dd>
+        <dt>代表者名</dt><dd>大塚 一樹</dd>
+        <dt>設立</dt><dd>2021年8月10日</dd>
+        <dt>資本金</dt><dd>5,000,000円</dd>
+        <dt>所在地［本社］</dt><dd>〒160-0023 東京都新宿区西新宿3-9-7 フロンティア新宿タワーオフィス3F</dd>
+        <dt>有料職業紹介 許可番号</dt><dd>13-ユ-315626</dd>
+        <dt>メールアドレス</dt><dd>info@bia-career.com</dd>
+      </dl>
+      <!-- 地図は絵（道や建物の位置は本物ではない。場所の目印だけ）。本物の地図は Google マップのボタンから（埋め込まない） -->
+      <figure class="co-map">
+        <div class="co-map-art">
+          <svg viewBox="0 0 480 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="cmBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E5F9F8"/><stop offset=".55" stop-color="#E2F0FB"/><stop offset="1" stop-color="#E8EBFD"/></linearGradient>
+              <linearGradient id="cmPin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FE3DC"/><stop offset=".5" stop-color="#6FB6EA"/><stop offset="1" stop-color="#5A6FE8"/></linearGradient>
+              <pattern id="cmDot" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#1D262E" opacity=".08"/></pattern>
+            </defs>
+            <rect width="480" height="360" fill="url(#cmBg)"/>
+            <rect width="480" height="360" fill="url(#cmDot)"/>
+            <path class="cm-green" d="M300 18 C 360 6, 430 30, 440 78 C 448 120, 400 140, 356 128 C 312 116, 268 60, 300 18Z"/>
+            <g class="cm-blocks">
+              <rect x="34" y="36" width="92" height="64" rx="10"/><rect x="148" y="36" width="110" height="64" rx="10"/>
+              <rect x="34" y="124" width="56" height="90" rx="10"/><rect x="112" y="124" width="146" height="40" rx="10"/>
+              <rect x="112" y="184" width="62" height="70" rx="10"/><rect x="196" y="184" width="62" height="30" rx="10"/>
+              <rect x="34" y="238" width="56" height="86" rx="10"/><rect x="112" y="276" width="146" height="48" rx="10"/>
+              <rect x="282" y="160" width="74" height="54" rx="10"/><rect x="378" y="160" width="70" height="98" rx="10"/>
+              <rect x="282" y="236" width="74" height="88" rx="10"/><rect x="378" y="280" width="70" height="44" rx="10"/>
+            </g>
+            <g class="cm-roads">
+              <path d="M0 112 H480"/><path d="M0 226 H480"/><path d="M270 0 V360"/><path d="M101 0 V360"/>
+              <path d="M-10 330 L 480 142"/>
+            </g>
+            <path class="cm-route" d="M0 168 C 80 168, 150 246, 230 238 S 296 204, 318 214"/>
+            <g class="cm-pin" transform="translate(318 214)">
+              <circle class="cm-pulse" r="18"/>
+              <ellipse cx="0" cy="2" rx="13" ry="4.5" fill="#1D262E" opacity=".14"/>
+              <path d="M0 0 C -6 -10, -26 -22, -26 -42 A 26 26 0 1 1 26 -42 C 26 -22, 6 -10, 0 0Z" fill="url(#cmPin)"/>
+              <circle cx="0" cy="-42" r="18.5" fill="#fff"/>
+              <svg x="-11.5" y="-55" width="23" height="26.6" viewBox="0 0 45 52"><image href="/assets/logo.svg" width="130" height="52"/></svg>
+            </g>
+          </svg>
+          <p class="co-map-chip"><img src="/assets/logo.svg" alt="" width="50" height="20"><span>本社</span></p>
+          <p class="cm-en" lang="en" aria-hidden="true">SHINJUKU, TOKYO</p>
+          <span class="cm-n" aria-hidden="true"><b>N</b><svg viewBox="-16 -16 32 32" width="32" height="32"><path d="M0 -10 L6 6 L0 2 L-6 6Z" fill="#1D262E"/></svg></span>
+        </div>
+        <figcaption>
+          <p class="co-map-en" lang="en">OFFICE</p>
+          <p class="co-map-addr">〒160-0023<br>東京都新宿区西新宿3-9-7<br>フロンティア新宿タワーオフィス3F</p>
+          <a class="co-map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E8%A5%BF%E6%96%B0%E5%AE%BF3-9-7" target="_blank" rel="noopener">Google マップで見る<span class="sr">（新しいタブで開きます）</span><span aria-hidden="true">↗</span></a>
+        </figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 </main>
@@ -191,6 +233,5 @@ body{background:#F4F6F8}
 </footer>
 <script src="/assets/config.js"></script>
 <script src="/assets/site.js"></script>
-<script src="/assets/philosophy.js"></script>
 </body>
 </html>
