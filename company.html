@@ -108,14 +108,35 @@ body{background:#F4F6F8}
 .co-grid dl.co{align-self:start;grid-template-columns:auto 1fr}
 .co-grid dl.co dt{white-space:nowrap}
 .co-map{margin:0;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden}
-.co-map-art{position:relative;flex:1;min-height:300px;background:#E2F0FB}
-.co-map-art iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.co-map-art{position:relative;aspect-ratio:4/3;overflow:hidden}
+.co-map-art > svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cm-green{fill:#C9EDE3}
+.cm-rail path{fill:#fff;opacity:.75}.cm-rail .cm-rail-c{fill:none;stroke:#1D262E;stroke-width:1.4;stroke-dasharray:6 5;opacity:.35}
+.cm-roads path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.cm-sub path{stroke:#fff;stroke-width:6}
+.cm-main path{stroke:#fff;stroke-width:13}
+.cm-bld{fill:#1D262E;opacity:.35}
+.cm-st circle{fill:#1D262E;stroke:#fff;stroke-width:2.5}
+.cm-pulse{fill:#6FB6EA;opacity:.35;transform-origin:0 0;transform-box:view-box;animation:cmPulse 2.4s ease-out infinite}
+@keyframes cmPulse{0%{transform:scale(.4);opacity:.45}100%{transform:scale(2.6);opacity:0}}
+.cm-lbs{position:absolute;inset:0;pointer-events:none}
+.cm-lb{position:absolute;white-space:nowrap;font-size:12px;font-weight:700;line-height:1.2;color:var(--navy);text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
+.cm-l{transform:translate(calc(-100% - 10px),-50%)}.cm-r{transform:translate(10px,-50%)}.cm-r.cm-up{transform:translate(10px,-90%)}
+.cm-c{transform:translate(-50%,-50%)}
+.cm-s{font-size:11px;font-weight:500;color:var(--sub)}
+.cm-park{font-size:11px;color:#2E7D63}
+.cm-road{font-size:10.5px;font-weight:500;letter-spacing:.1em;color:var(--sub)}
+.co-map-chip{position:absolute;left:14px;top:14px;margin:0;display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 10px;border-radius:999px;background:#fff;box-shadow:0 6px 20px rgba(0,114,184,.14);font-size:12px;font-weight:700;color:var(--navy)}
+.co-map-chip img{display:block;width:44px;height:auto}
+.cm-n{position:absolute;right:14px;bottom:12px;display:flex;flex-direction:column;align-items:center;width:28px;padding:5px 0 6px;border-radius:999px;background:rgba(255,255,255,.92);font-family:Poppins,sans-serif;font-size:10px;font-weight:600;line-height:1;color:var(--navy)}
+.cm-n svg{display:block;width:15px;height:15px;margin-top:2px}.cm-n b{font-weight:600}
+@media (prefers-reduced-motion: reduce){.cm-pulse{animation:none;opacity:0}}
 .co-map figcaption{padding:22px 24px 24px;border-top:1px solid var(--line)}
 .co-map-en{margin:0;font-family:Poppins,sans-serif;font-weight:600;font-size:12px;letter-spacing:3px;color:#0070B8}
 .co-map-addr{margin:6px 0 0;font-size:15px;font-weight:700;line-height:1.7;color:var(--navy)}
 .co-map-btn{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:10px 20px;border-radius:999px;border:1.5px solid var(--navy);font-size:14px;font-weight:700;color:var(--navy);text-decoration:none;transition:background .2s,color .2s}
 .co-map-btn:hover{background:var(--navy);color:#fff}
-@media (max-width:960px){.co-grid{grid-template-columns:1fr}.co-map-art{min-height:320px}}
+@media (max-width:960px){.co-grid{grid-template-columns:1fr}.co-map-art{max-height:none}}
 @media (max-width:860px){.co-grid dl.co{grid-template-columns:1fr}.co-grid dl.co dt{white-space:normal}}
 </style>
 <link rel="stylesheet" href="/assets/header.css">
@@ -147,7 +168,7 @@ body{background:#F4F6F8}
 <section id="company" class="co-sec">
   <div class="wrap">
     <div class="sec-head"><p class="en-big" aria-hidden="true">COMPANY</p><h2>会社概要</h2></div>
-    <!-- 2026-12-13：パーパス・事業内容は消して、会社概要だけに（会社のトップとほぼ同じになるため）。さみしくならないよう、右に所在地の地図（Google マップ）を置く -->
+    <!-- 2026-12-13：パーパス・事業内容は消して、会社概要だけに（会社のトップとほぼ同じになるため）。さみしくならないよう、右に所在地の地図（略図）を置く -->
     <div class="co-grid">
       <dl class="co">
         <dt>企業名</dt><dd>株式会社ビア</dd>
@@ -158,10 +179,43 @@ body{background:#F4F6F8}
         <dt>有料職業紹介 許可番号</dt><dd>13-ユ-315626</dd>
         <dt>メールアドレス</dt><dd>info@bia-career.com</dd>
       </dl>
-      <!-- 地図は Google マップの埋め込み（2026-12-13 廣瀬さんがくれたコード）。「Google マップで見る」は共有のリンク -->
+      <!-- 地図は略図（2026-12-13 廣瀬さんがくれた Google マップの画面をなぞった。大きな道・駅・公園だけ。細かい道は省いた）。正しい場所は「Google マップで見る」（共有のリンク） -->
       <figure class="co-map">
         <div class="co-map-art">
-          <iframe src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d7803.608155230028!2d139.69002818452154!3d35.68602256828358!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1z5p2x5Lqs6YO95paw5a6_5Yy66KW_5paw5a6_My05LTfjg5Xjg63jg7Pjg4bjgqPjgqLmlrDlrr_jgr_jg6_jg7zjgqrjg5XjgqPjgrkzRg!5e0!3m2!1sja!2sjp!4v1797179252099!5m2!1sja!2sjp" title="株式会社ビアの所在地（Google マップ）" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          <svg viewBox="0 0 480 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="cmBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E5F9F8"/><stop offset=".55" stop-color="#E2F0FB"/><stop offset="1" stop-color="#E8EBFD"/></linearGradient>
+              <linearGradient id="cmPin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FE3DC"/><stop offset=".5" stop-color="#6FB6EA"/><stop offset="1" stop-color="#5A6FE8"/></linearGradient>
+              <pattern id="cmDot" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#1D262E" opacity=".08"/></pattern>
+            </defs>
+            <rect width="480" height="360" fill="url(#cmBg)"/>
+            <rect width="480" height="360" fill="url(#cmDot)"/>
+            <rect class="cm-green" x="112" y="24" width="70" height="137" rx="14"/>
+            <g class="cm-rail"><path d="M414 0 L450 0 L474 360 L446 360Z"/><path class="cm-rail-c" d="M432 0 L460 360"/></g>
+            <g class="cm-roads cm-sub"><path d="M158 -8 L199 219"/><path d="M267 -21 L302 130"/></g>
+            <g class="cm-roads cm-main"><path d="M-4 154 L27 192 L72 254 L103 302 L110 336 L112 370"/><path d="M219 261 L240 302 L271 353 L280 372"/><path d="M490 78 L404 96 C 360 112, 300 150, 254 182 L178 244 L106 302 L40 354 L-10 394"/></g>
+            <rect class="cm-bld" x="73" y="287" width="12" height="12" rx="3"/>
+            <g class="cm-st"><circle cx="398" cy="41" r="6"/><circle cx="219" cy="39" r="5"/><circle cx="386" cy="265" r="5"/><circle cx="48" cy="350" r="5"/></g>
+            <g class="cm-pin" transform="translate(156 233)">
+              <circle class="cm-pulse" r="18"/>
+              <ellipse cx="0" cy="2" rx="13" ry="4.5" fill="#1D262E" opacity=".14"/>
+              <path d="M0 0 C -6 -10, -26 -22, -26 -42 A 26 26 0 1 1 26 -42 C 26 -22, 6 -10, 0 0Z" fill="url(#cmPin)"/>
+              <circle cx="0" cy="-42" r="18.5" fill="#fff"/>
+              <svg x="-11.5" y="-55" width="23" height="26.6" viewBox="0 0 45 52"><image href="/assets/logo.svg" width="130" height="52"/></svg>
+            </g>
+          </svg>
+          <div class="cm-lbs" aria-hidden="true">
+            <span class="cm-lb cm-l" style="left:82.92%;top:11.39%">新宿駅</span>
+            <span class="cm-lb cm-r" style="left:45.62%;top:10.83%">都庁前駅</span>
+            <span class="cm-lb cm-l" style="left:80.42%;top:73.61%">南新宿駅</span>
+            <span class="cm-lb cm-r cm-up" style="left:10.00%;top:97.22%">初台駅</span>
+            <span class="cm-lb cm-r cm-s" style="left:16.46%;top:81.39%">東京オペラシティ</span>
+            <span class="cm-lb cm-c cm-park" style="left:30.63%;top:26.67%">新宿中央公園</span>
+            <span class="cm-lb cm-c cm-road" style="left:67.08%;top:37.22%;transform:translate(-50%,-50%) rotate(-30deg)">甲州街道</span>
+            <span class="cm-lb cm-c cm-road" style="left:7.08%;top:64.44%;transform:translate(-50%,-50%) rotate(54deg)">山手通り</span>
+          </div>
+          <p class="co-map-chip"><img src="/assets/logo.svg" alt="" width="50" height="20"><span>本社</span></p>
+          <span class="cm-n" aria-hidden="true"><b>N</b><svg viewBox="-16 -16 32 32" width="32" height="32"><path d="M0 -10 L6 6 L0 2 L-6 6Z" fill="#1D262E"/></svg></span>
         </div>
         <figcaption>
           <p class="co-map-en" lang="en">OFFICE</p>
