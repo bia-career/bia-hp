@@ -122,7 +122,58 @@
       <div class="cmp-card cmp-ht">
         <p class="cmp-label">ハッシュタグ</p>
         <h4>未来（<span class="g-hash">#</span>）から選ぶ</h4>
-        <ol class="cmp-steps">
+        <!-- C-545：動きのある絵（試作）。いま → 5 年後・10 年後の # へ線 → # から逆算の点線 → 近づく一社 → 叶えにいく。SVG と CSS だけ・1 回だけ動く・動きを減らす設定では最初から完成形。PC とスマホで形が違うので 2 つ持つ（片方は隠す） -->
+        <div class="cf" id="cf">
+          <svg class="cf-svg cf-pc" viewBox="0 0 560 290" role="img" aria-label="いまから 5 年後・10 年後の # へ線を引き、その # から逆算して近づく一社を選ぶ図">
+            <path class="cf-axis" d="M30 254 H 540"/>
+            <text class="cf-lbl" x="40" y="276">いま</text>
+            <text class="cf-lbl" x="392" y="276" text-anchor="middle">5 年後・10 年後</text>
+            <mask id="cf-m-cf-pc"><path class="cf-back-mask" d="M392 100 C 410 230, 280 246, 62 244" pathLength="1"/></mask>
+            <path class="cf-back" d="M392 100 C 410 230, 280 246, 62 244" mask="url(#cf-m-cf-pc)"/>
+            <path class="cf-main" d="M54 236 C 190 226, 300 170, 392 92" pathLength="1"/>
+            <circle class="cf-now" cx="54" cy="236" r="8"/>
+            <g class="cf-tag" style="transform-origin:392px 92px"><g transform="translate(392 92) rotate(-4)">
+              <rect x="-88" y="-60" width="176" height="42" rx="21" class="cf-tag-sh" transform="translate(3 3)"/>
+              <rect x="-88" y="-60" width="176" height="42" rx="21" class="cf-tag-bg"/>
+              <text class="cf-tag-t" x="0" y="-33" text-anchor="middle">#20代で年収1000万</text>
+            </g><circle cx="392" cy="92" r="7" class="cf-goal"/></g>
+            <g class="cf-card" style="transform-origin:320px 222px"><g transform="translate(320 222)">
+              <rect x="-64" y="-22" width="128" height="44" rx="10" class="cf-card-sh" transform="translate(4 4)"/>
+              <rect x="-64" y="-22" width="128" height="44" rx="10" class="cf-card-bg"/>
+              <rect x="-52" y="-10" width="6" height="20" rx="3" class="cf-card-bar"/>
+              <text class="cf-card-t" x="-38" y="5">#に近づく一社</text>
+            </g></g>
+            <g class="cf-done" style="transform-origin:226px 112px"><g transform="translate(226 112)">
+              <rect x="-50" y="-16" width="100" height="32" rx="16" class="cf-done-bg"/>
+              <text class="cf-done-t" x="0" y="5" text-anchor="middle">叶えにいく →</text>
+            </g></g>
+          </svg>
+          <svg class="cf-svg cf-sp" viewBox="0 0 320 420" role="img" aria-label="いまから 5 年後・10 年後の # へ線を引き、その # から逆算して近づく一社を選ぶ図">
+            <path class="cf-axis" d="M24 392 H 300"/>
+            <text class="cf-lbl" x="30" y="412">いま</text>
+            <text class="cf-lbl" x="196" y="412" text-anchor="middle">5 年後・10 年後</text>
+            <mask id="cf-m-cf-sp"><path class="cf-back-mask" d="M200 118 C 260 230, 220 330, 54 378" pathLength="1"/></mask>
+            <path class="cf-back" d="M200 118 C 260 230, 220 330, 54 378" mask="url(#cf-m-cf-sp)"/>
+            <path class="cf-main" d="M46 372 C 70 260, 140 200, 196 110" pathLength="1"/>
+            <circle class="cf-now" cx="46" cy="372" r="8"/>
+            <g class="cf-tag" style="transform-origin:196px 110px"><g transform="translate(196 110) rotate(-4)">
+              <rect x="-88" y="-60" width="176" height="42" rx="21" class="cf-tag-sh" transform="translate(3 3)"/>
+              <rect x="-88" y="-60" width="176" height="42" rx="21" class="cf-tag-bg"/>
+              <text class="cf-tag-t" x="0" y="-33" text-anchor="middle">#20代で年収1000万</text>
+            </g><circle cx="196" cy="110" r="7" class="cf-goal"/></g>
+            <g class="cf-card" style="transform-origin:226px 282px"><g transform="translate(226 282)">
+              <rect x="-64" y="-22" width="128" height="44" rx="10" class="cf-card-sh" transform="translate(4 4)"/>
+              <rect x="-64" y="-22" width="128" height="44" rx="10" class="cf-card-bg"/>
+              <rect x="-52" y="-10" width="6" height="20" rx="3" class="cf-card-bar"/>
+              <text class="cf-card-t" x="-38" y="5">#に近づく一社</text>
+            </g></g>
+            <g class="cf-done" style="transform-origin:64px 190px"><g transform="translate(64 190)">
+              <rect x="-50" y="-16" width="100" height="32" rx="16" class="cf-done-bg"/>
+              <text class="cf-done-t" x="0" y="5" text-anchor="middle">叶えにいく →</text>
+            </g></g>
+          </svg>
+        </div>
+        <ol class="cmp-steps cf-steps">
           <li><span class="cmp-no">01</span><div><strong># を描く</strong><p>面談で、これまで<wbr>頑張ったことや<wbr>楽しかったこと、大切にしたいことを<wbr>伺い、<span class="nw">5 年後・10 年後</span>に<wbr>叶えたい未来を、あなたの<wbr>ハッシュタグにします。</p></div></li>
           <li><span class="cmp-no">02</span><div><strong># への道をつくる</strong><p>その未来から逆算して、今つけたい力や<wbr>経験を<wbr>一緒に整理します。</p></div></li>
           <li><span class="cmp-no">03</span><div><strong># に近づく一社を選ぶ</strong><p>未来への一手になる<wbr>会社だけを、厳選して<wbr>ご提案します。</p></div></li>
