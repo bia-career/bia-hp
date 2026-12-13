@@ -118,7 +118,52 @@
       <div class="cmp-card cmp-ht">
         <p class="cmp-label">ハッシュタグ</p>
         <h4>未来（<span class="g-hash">#</span>）から選ぶ</h4>
-        <ol class="cmp-steps">
+        <!-- C-545：動きのある絵（試作 2・12/13 廣瀬さんの指摘で作り直し）。いまの周りに求人がばらばら → 先に # を決める → いまと # を線で結ぶ → 線の上の 1 社だけが「次の 1 社」になり、ほかは消える → 次の 1 社から # へ進む。SVG と CSS だけ・1 回だけ動く・動きを減らす設定では最初から完成形 -->
+        <div class="cf" id="cf">
+          <svg class="cf-svg cf-pc" viewBox="0 0 560 290" role="img" aria-label="いまの周りには求人がたくさんあって、どれを選べばいいか分からない。先に 5 年後・10 年後の # を決めると、いまと # を結ぶ線の上にある次の 1 社が決まる図">
+            <path class="cf-axis" d="M30 254 H 540"/>
+            <text class="cf-lbl" x="40" y="276">いま</text>
+            <text class="cf-lbl" x="460" y="276" text-anchor="middle">5 年後・10 年後</text>
+            <g class="cf-dec cf-dec0"><g transform="translate(140 120)"><rect x="-56" y="-18" width="112" height="36" rx="9" class="cf-dec-bg"/><rect x="-44" y="-6" width="52" height="5" rx="2.5" class="cf-dec-ln"/><rect x="-44" y="4" width="34" height="4" rx="2" class="cf-dec-ln"/></g></g><g class="cf-dec cf-dec1"><g transform="translate(404 212)"><rect x="-56" y="-18" width="112" height="36" rx="9" class="cf-dec-bg"/><rect x="-44" y="-6" width="52" height="5" rx="2.5" class="cf-dec-ln"/><rect x="-44" y="4" width="34" height="4" rx="2" class="cf-dec-ln"/></g></g><g class="cf-dec cf-dec2"><g transform="translate(262 62)"><rect x="-56" y="-18" width="112" height="36" rx="9" class="cf-dec-bg"/><rect x="-44" y="-6" width="52" height="5" rx="2.5" class="cf-dec-ln"/><rect x="-44" y="4" width="34" height="4" rx="2" class="cf-dec-ln"/></g></g><g class="cf-dec cf-dec3"><g transform="translate(150 186)"><rect x="-56" y="-18" width="112" height="36" rx="9" class="cf-dec-bg"/><rect x="-44" y="-6" width="52" height="5" rx="2.5" class="cf-dec-ln"/><rect x="-44" y="4" width="34" height="4" rx="2" class="cf-dec-ln"/></g></g>
+            <g class="cf-dec cf-dec4"><g transform="translate(264 189)"><rect x="-56" y="-18" width="112" height="36" rx="9" class="cf-dec-bg"/><rect x="-44" y="-6" width="52" height="5" rx="2.5" class="cf-dec-ln"/><rect x="-44" y="4" width="34" height="4" rx="2" class="cf-dec-ln"/></g></g>
+            <path class="cf-main" d="M60 232 C 200 225, 330 170, 460 92" pathLength="1"/>
+            <path class="cf-go2" d="M263.75 188.6 C 330 164.25, 395 131, 460 92" pathLength="1"/>
+            <circle class="cf-now" cx="60" cy="232" r="8"/>
+            <g class="cf-card" style="transform-origin:264px 189px"><g transform="translate(264 189)">
+              <rect x="-62" y="-21" width="124" height="42" rx="10" class="cf-card-sh" transform="translate(4 4)"/>
+              <rect x="-62" y="-21" width="124" height="42" rx="10" class="cf-card-bg"/>
+              <rect x="-50" y="-10" width="6" height="20" rx="3" class="cf-card-bar"/>
+              <text class="cf-card-t" x="-36" y="5">次の 1 社</text>
+            </g></g>
+            <g class="cf-tag" style="transform-origin:460px 92px"><g transform="translate(460 92) rotate(-4)">
+              <rect x="-88" y="-60" width="176" height="42" rx="21" class="cf-tag-sh" transform="translate(3 3)"/>
+              <rect x="-88" y="-60" width="176" height="42" rx="21" class="cf-tag-bg"/>
+              <text class="cf-tag-t" x="0" y="-33" text-anchor="middle">#20代で年収1000万</text>
+            </g><circle cx="460" cy="92" r="7" class="cf-goal"/></g>
+          </svg>
+          <svg class="cf-svg cf-sp" viewBox="0 0 320 420" role="img" aria-label="いまの周りには求人がたくさんあって、どれを選べばいいか分からない。先に 5 年後・10 年後の # を決めると、いまと # を結ぶ線の上にある次の 1 社が決まる図">
+            <path class="cf-axis" d="M24 392 H 300"/>
+            <text class="cf-lbl" x="30" y="412">いま</text>
+            <text class="cf-lbl" x="200" y="412" text-anchor="middle">5 年後・10 年後</text>
+            <g class="cf-dec cf-dec0"><g transform="translate(236 322)"><rect x="-56" y="-18" width="112" height="36" rx="9" class="cf-dec-bg"/><rect x="-44" y="-6" width="52" height="5" rx="2.5" class="cf-dec-ln"/><rect x="-44" y="4" width="34" height="4" rx="2" class="cf-dec-ln"/></g></g><g class="cf-dec cf-dec1"><g transform="translate(250 222)"><rect x="-56" y="-18" width="112" height="36" rx="9" class="cf-dec-bg"/><rect x="-44" y="-6" width="52" height="5" rx="2.5" class="cf-dec-ln"/><rect x="-44" y="4" width="34" height="4" rx="2" class="cf-dec-ln"/></g></g><g class="cf-dec cf-dec2"><g transform="translate(74 160)"><rect x="-56" y="-18" width="112" height="36" rx="9" class="cf-dec-bg"/><rect x="-44" y="-6" width="52" height="5" rx="2.5" class="cf-dec-ln"/><rect x="-44" y="4" width="34" height="4" rx="2" class="cf-dec-ln"/></g></g>
+            <g class="cf-dec cf-dec4"><g transform="translate(110 241)"><rect x="-56" y="-18" width="112" height="36" rx="9" class="cf-dec-bg"/><rect x="-44" y="-6" width="52" height="5" rx="2.5" class="cf-dec-ln"/><rect x="-44" y="4" width="34" height="4" rx="2" class="cf-dec-ln"/></g></g>
+            <path class="cf-main" d="M46 372 C 60 280, 150 200, 200 118" pathLength="1"/>
+            <path class="cf-go2" d="M109.5 241.25 C 140 199.5, 175 159, 200 118" pathLength="1"/>
+            <circle class="cf-now" cx="46" cy="372" r="8"/>
+            <g class="cf-card" style="transform-origin:110px 241px"><g transform="translate(110 241)">
+              <rect x="-62" y="-21" width="124" height="42" rx="10" class="cf-card-sh" transform="translate(4 4)"/>
+              <rect x="-62" y="-21" width="124" height="42" rx="10" class="cf-card-bg"/>
+              <rect x="-50" y="-10" width="6" height="20" rx="3" class="cf-card-bar"/>
+              <text class="cf-card-t" x="-36" y="5">次の 1 社</text>
+            </g></g>
+            <g class="cf-tag" style="transform-origin:200px 118px"><g transform="translate(200 118) rotate(-4)">
+              <rect x="-88" y="-60" width="176" height="42" rx="21" class="cf-tag-sh" transform="translate(3 3)"/>
+              <rect x="-88" y="-60" width="176" height="42" rx="21" class="cf-tag-bg"/>
+              <text class="cf-tag-t" x="0" y="-33" text-anchor="middle">#20代で年収1000万</text>
+            </g><circle cx="200" cy="118" r="7" class="cf-goal"/></g>
+          </svg>
+        </div>
+        <ol class="cmp-steps cf-steps">
           <li><span class="cmp-no">01</span><div><strong># を描く</strong><p>面談で、これまで<wbr>頑張ったことや<wbr>楽しかったこと、大切にしたいことを<wbr>伺い、<span class="nw">5 年後・10 年後</span>に<wbr>叶えたい未来を、あなたの<wbr>ハッシュタグにします。</p></div></li>
           <li><span class="cmp-no">02</span><div><strong># への道をつくる</strong><p>その未来から逆算して、今つけたい力や<wbr>経験を<wbr>一緒に整理します。</p></div></li>
           <li><span class="cmp-no">03</span><div><strong># に近づく一社を選ぶ</strong><p>未来への一手になる<wbr>会社だけを、厳選して<wbr>ご提案します。</p></div></li>

@@ -176,3 +176,18 @@
   if (!u) return;
   document.querySelectorAll('a[data-corp-contact]').forEach(function (a) { a.href = u; });
 })();
+
+// C-545：「他の転職支援との違い」の絵（#cf）。画面に半分ほど入ったら 1 回だけ動かす（.cf-wait → .cf-go）
+// 動きを減らす設定・IntersectionObserver が無いときは何もしない（最初から完成形）。はじめから見えているときも動かす（絵の意味が動きにあるため）
+(function () {
+  var f = document.getElementById('cf');
+  if (!f || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  f.classList.add('cf-wait');
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      f.classList.remove('cf-wait'); f.classList.add('cf-go'); io.disconnect();
+    });
+  }, { threshold: 0.45 });
+  io.observe(f);
+})();
