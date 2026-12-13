@@ -151,6 +151,8 @@ main,footer,.sticky-cta{position:relative;z-index:1}
 .card.line{border:2px solid var(--c-ink)}
 .faq details{box-shadow:4px 4px 0 var(--c-ink)}
 .faq summary::after{color:var(--c-coral)}
+/* 1 文字だけ次の行に落ちないように（スマホの「…決まっていませ／ん」など。対応していないブラウザは今のまま） */
+.faq summary,.card h3,.card p,.job-title,.cmp-steps p{text-wrap:pretty}
 .job-card:hover{box-shadow:8px 8px 0 var(--c-ink)}
 .job-dl dt{background:#FAFAF6}
 .job-dl dt,.job-dl dd{border-bottom-color:#D9D6CC}

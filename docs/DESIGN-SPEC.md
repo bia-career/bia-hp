@@ -21,7 +21,7 @@
 > **サービスページ（/hashtag/ の下）は 2026-12 から案 C（19 章）。** この章は前の決まりとして残す（会社のページは今もこの決まりのまま）。
 - 紺 #1D262E の丸長方形（角は完全に丸い）。中に、白い細い「#」（線の太さ 2.6/40、縦の線は少し斜め）＋「hashtag」（英小文字、**JetBrains Mono 500**、白）＋すぐ右に水色 #6FD6E6 のカーソル（幅 2.4px、約 1 秒で点滅）。
 - 「hashtag」の文字（2026-11 に Poppins 400 から変更。廣瀬さんの決定）：大きさはカーソルの高さの 1.04 倍（ヘッダー 21.84px＝カーソル 21px。スクロール後 18.72px、スマホ 17.68px・15.6px、フッター 17.68px）、字間 1px（21px のとき）。Poppins のときとロゴの横幅がほぼ同じになる大きさ。「g」の右の余白が広いので、`margin-right:-.228em` でカーソルとの間を前と同じ見え方にする
-- フォントは自分のサイトに置く：`assets/fonts/jetbrains-mono-latin-500-normal.woff2`（latin だけ・500 だけ。使うページ（トップ・会社概要・採用。サービスの札に前のロゴがある）の `<head>` で preload、`@font-face` は header.css）。ライセンス（SIL Open Font License 1.1）は `assets/fonts/JetBrainsMono-OFL.txt`。本文の Poppins・Noto Sans JP は変えない（ロゴの「hashtag」の文字だけ）
+- フォントは自分のサイトに置く：`assets/fonts/jetbrains-mono-latin-500-normal.woff2`（latin だけ・500 だけ。2026-12-13 からは使うページが無い（会社のページの札も C-1 になった〔C-535〕）ので preload はしない、`@font-face` は header.css）。ライセンス（SIL Open Font License 1.1）は `assets/fonts/JetBrainsMono-OFL.txt`。本文の Poppins・Noto Sans JP は変えない（ロゴの「hashtag」の文字だけ）
 - 同じ形にしたもの：ヘッダーのロゴ、オープニング（打ち込む形）、フッターの白抜きのロゴ、`assets/logo/*.svg`（文字は輪郭）、OGP の画像（`assets/ogp.png`）。ファビコン・アイコンは「#」とカーソルだけなので変えない
 - ロゴの下に必ず「新卒・20代の就職・転職支援」（2026-11 に変更。「by BIA」は外した。ヘッダーは BIA のロゴだけ・16 章）。元の決まり：「新卒・20代の転職支援 by BIA」（日本語 700・12px、「by BIA」は Poppins 400・#5F6B76）。
 - 濃い色の上：白い丸長方形に紺の「# hashtag」、カーソルは #0093E9。
