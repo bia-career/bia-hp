@@ -7,7 +7,7 @@
 .fv-copy{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:clamp(80px,8.5vw,136px) 24px 40px}
 .rc-en{margin:0 0 14px;font-family:Poppins,sans-serif;font-weight:500;font-size:14px;letter-spacing:3px;color:var(--muted)}
 /* 大見出し（2026-12-13 C-541）：「誰かの未来を本気で考えた日、」で 1 回だけ改行（.nw で途中では折らない）。14 文字の行が画面の幅に収まる大きさまで小さくする */
-.fv-copy h1{margin:0;font-size:clamp(17px,min(max(5.4vw,34px),calc((100vw - 32px) / 15.2)),64px);font-weight:900;line-height:1.35;letter-spacing:1px;color:var(--navy)}
+.fv-copy h1{margin:0;font-size:clamp(17px,min(max(4.6vw,30px),calc((100vw - 32px) / 16.5)),54px);font-weight:900;line-height:1.35;letter-spacing:1px;color:var(--navy)}
 .rc-fv-sub{margin:18px 0 0;font-size:16px;font-weight:700;color:#0070B8}
 /* 決まっていない所の印 */
 

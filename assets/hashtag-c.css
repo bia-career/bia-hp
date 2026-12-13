@@ -68,13 +68,16 @@ main,footer,.sticky-cta{position:relative;z-index:1}
 .hd-ht .hd-cta.btn-cta:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--c-ink);filter:none}
 .hd-ht .hd-right{display:flex;align-items:flex-start;gap:14px;pointer-events:none}
 .hd-ht .hd-right > *{pointer-events:auto}
-/* 運営 BIA の札（BIA のロゴは灰色・目立たない大きさ） */
-.htc-op{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:#fff;border:1.5px solid var(--c-ink);
-  font-family:"Noto Sans JP",sans-serif;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--c-ink);text-decoration:none;white-space:nowrap}
-.htc-op img{display:block;width:54px;height:auto;filter:grayscale(1) brightness(.2)}
-.htc-op:hover{background:#F4F4F0}
-.hd-ht .hd-right > .htc-op{margin-top:21px;transition:margin var(--hd-speed) ease}
-.hd-scrolled .hd-ht .hd-right > .htc-op{margin-top:13px}
+/* 運営 BIA（C-536・2026-12-13 案 C）：札（枠）はやめて文字だけ。「運営」の字の高さを BIA の文字の高さにそろえ、下の線もそろえる。
+   BIA のロゴは assets/logo.svg のまま（形・縦横比・マークと文字の間は変えない。幅だけ決めて高さは自動。色だけ黒にする）。
+   ロゴの高さは幅 × 52/130。「BIA」の文字はロゴの高さの約 47%・下はしはロゴの下はし。ナビ（高さ 58px）の真ん中にくる */
+.htc-op{--op-w:60px;display:inline-flex;align-items:flex-end;gap:9px;box-sizing:border-box;padding:0 4px;
+  font-family:"Noto Sans JP",sans-serif;font-weight:700;color:var(--c-ink);text-decoration:none;white-space:nowrap}
+.htc-op-t{display:block;font-size:calc(var(--op-w) * .2);line-height:1;letter-spacing:.06em;transform:translateY(-.5px)}
+.htc-op img{display:block;width:var(--op-w);height:auto;filter:grayscale(1) brightness(.2)}
+.htc-op:hover .htc-op-t{text-decoration:underline;text-underline-offset:3px}
+.hd-ht .hd-right > .htc-op{height:58px;padding-top:17px;padding-bottom:17px;margin-top:6px;transition:margin var(--hd-speed) ease}
+.hd-scrolled .hd-ht .hd-right > .htc-op{margin-top:-2px}
 .hd-ht .hd-nav .htc-op{display:none}
 .hd a:focus-visible,.hd button:focus-visible{outline:3px solid var(--c-ink)}
 @media (max-width:959px){
@@ -113,12 +116,10 @@ main,footer,.sticky-cta{position:relative;z-index:1}
 .hero h1{margin-top:30px;font-size:clamp(34px,3.6vw,50px);letter-spacing:1px}
 .hero h1 .hash-r{position:relative;display:inline-block}
 /* 大見出しの「#」の振り仮名（2026-12-13 C-535）：#の真下・中央に、とても小さな「ハッシュタグ」。行の高さは変えない。色は本文の黒（会社のページのパーパスと同じ考え方） */
-.hero h1 .hash-ruby{position:absolute;left:50%;top:86%;transform:translateX(-50%);font-size:max(6px,.12em);font-weight:700;line-height:1;letter-spacing:.08em;white-space:nowrap;color:var(--c-ink);-webkit-text-fill-color:var(--c-ink);pointer-events:none}
+.hero h1 .hash-ruby{position:absolute;left:50%;top:99%;transform:translateX(-50%);font-size:max(6px,.12em);font-weight:700;line-height:1;letter-spacing:.08em;white-space:nowrap;color:var(--c-ink);-webkit-text-fill-color:var(--c-ink);pointer-events:none}
 @media (max-width:767px){ .hero h1 .hash-ruby{left:0;transform:none} } /* スマホは # の左にそろえる（真ん中だと画面の左はしで切れるため） */
 .hero h1 .g-hash,.g-hash{background:none;-webkit-text-fill-color:currentColor;color:var(--c-coral)}
 .hero .lead{color:var(--c-ink);font-size:17px}
-.hero p.body{color:var(--c-sub)}
-.chip{background:#fff;border:1.5px solid var(--c-ink);color:var(--c-ink);font-weight:700}
 /* 右の「たとえば、こんな #」：白い札・黒の縁と 8px の影。例は色違いのステッカーを少しずつ傾けて並べる
    コーラルの上の小さな文字は黒（白だと 3.05:1 で 4.5 に届かないため。黒なら 6.0:1） */
 .typing-card{background:#fff;border:2px solid var(--c-ink);border-radius:32px;box-shadow:8px 8px 0 var(--c-ink)}
