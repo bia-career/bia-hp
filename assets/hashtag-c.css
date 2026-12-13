@@ -52,6 +52,12 @@ main,footer,.sticky-cta{position:relative;z-index:1}
 .hd-scrolled .hd-ht .htc-logo{--s:21px}
 .hd-ht .htc-logo.is-faded{opacity:.15}
 .hd-on-dark .hd-ht .htc-logo{color:#fff}
+/* ロゴの下の「新卒・20代の就職・転職支援」（C-532。2026-12-13 廣瀬さん：全ページのヘッダーでロゴの下に）。ロゴが見出しと重なって薄くなるときは一緒に薄くする */
+.htc-sub{margin:7px 0 0 2px;font-family:"Noto Sans JP",sans-serif;font-size:12px;font-weight:700;line-height:1.3;letter-spacing:.04em;color:var(--c-ink);white-space:nowrap;transition:opacity var(--hd-speed) ease,visibility var(--hd-speed) ease}
+/* 下へ読み進めたら（ヘッダーに地の色が無く本文と重なるので）消す。ページの頭では必ず出る */
+.hd-scrolled .hd-ht .htc-sub{opacity:0;visibility:hidden}
+.hd-ht .htc-logo.is-faded + .htc-sub{opacity:.15}
+.hd-on-dark .hd-ht .htc-sub{color:#fff}
 .hd-ht .hd-nav{margin-top:6px;background:#fff;border:2px solid var(--c-ink);box-shadow:3px 3px 0 var(--c-ink)}
 .hd-scrolled .hd-ht .hd-nav{margin-top:-2px}
 .hd-ht .hd-top.hd-ja{font-weight:400;font-size:14px}
@@ -75,6 +81,7 @@ main,footer,.sticky-cta{position:relative;z-index:1}
   .hd-ht .htc-logo{--s:19px}
   .hd-scrolled .hd-ht .htc-logo{--s:17px}
   .hd-ht .hd-brand{padding-top:6px}
+  .hd-ht .htc-sub{margin-top:5px;font-size:10.5px;letter-spacing:.02em}
   .hd-ht .hd-right > .htc-op{display:none}
   .hd-ht .hd-nav{border:2px solid var(--c-ink);box-shadow:4px 4px 0 var(--c-ink)}
   .hd-ht .hd-nav .htc-op{display:inline-flex;align-self:center;margin:14px 0 6px}
@@ -82,7 +89,7 @@ main,footer,.sticky-cta{position:relative;z-index:1}
   .hd-ht .hd-menu{border:2px solid var(--c-ink);box-shadow:3px 3px 0 var(--c-ink)}
   html.hd-open .hd-ht .hd-bar{background:rgba(20,20,20,.4)}
 }
-@media (prefers-reduced-motion:reduce){ .hd-ht .htc-logo{transition:none} }
+@media (prefers-reduced-motion:reduce){ .hd-ht .htc-logo,.hd-ht .htc-sub{transition:none} }
 
 /* ===== ボタン：主＝コーラルの地・白い文字・黒のずらし影／副＝白の地・黒の縁と影 ===== */
 .btn{font-weight:700}
