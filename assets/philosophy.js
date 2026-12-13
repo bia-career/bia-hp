@@ -4,7 +4,10 @@
 // - 文の中の改行（\n）は、そのまま改行で出す。文（「。」まで）は途中で改行しない（言葉の途中で切れないように）
 // - 配列（purpose-tags）は、線だけの丸長方形のハッシュタグ（.tag）で並べる
 // - data-philo-hash が付いた所は「#」をサイトのグラデーションの # にする（大見出しの決まり。DESIGN-SPEC.md 9 章の 2）
+//   「#」の真下に、とても小さなカタカナ「ハッシュタグ」の振り仮名を付ける（2026-12-13 C-535。読めないため。見た目は philosophy.css の .hash-r）
 // ※ 変えるときは、手で合わせる 3 か所も直す：会社のトップのタブの名前（title・og:title）・会社概要の meta・会社用の OGP の画像（DESIGN-SPEC.md 17 章）
+// 振り仮名つきの「#」（オープニングの打ち込み assets/intro-bia.js も使う）
+window.BIA_HASH_RUBY = '<span class="hash-r"><span class="g-hash">#</span><span class="hash-ruby" aria-hidden="true">ハッシュタグ</span></span>';
 window.BIA_PHILOSOPHY = {
   'purpose': '人生に、#を。',
   'purpose-tags': ['家族と過ごす夕方', '仲間と笑う月曜日', '旅するように働く'],
@@ -26,7 +29,7 @@ window.BIA_PHILOSOPHY = {
     el.innerHTML = String(v).split('\n').map(function (line) {
       return (line.match(/[^。]+。?/g) || ['']).map(function (s) {
         var h = esc(s);
-        if (hash) h = h.replace(/#/g, '<span class="g-hash">#</span>');
+        if (hash) h = h.replace(/#/g, window.BIA_HASH_RUBY);
         return '<span class="philo-s">' + h + '</span>';
       }).join('');
     }).join('<br>');

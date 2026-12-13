@@ -2,10 +2,16 @@
    会社のトップ・会社概要・採用ページで同じ部品（DESIGN-SPEC.md 17 章）。site.css が無いページ（会社概要）でも使えるように、ここだけで見た目が決まる */
 .co-svc{display:block;background:#fff;border-radius:24px;padding:40px 40px 36px;border:0;color:#1D262E;text-align:left}
 .co-svc-head{display:flex;gap:32px;align-items:flex-start}
-.co-svc-logo{display:inline-flex;align-items:center;flex:none;gap:11px;height:64px;padding:0 28px;border-radius:999px;background:#1D262E;color:#fff}
-.co-svc-logo .hash{display:block;width:29px;height:29px;flex:none}
-.co-svc-logo .name{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:500;font-size:29px;letter-spacing:1.3px;line-height:1;margin-right:-.228em}
-.co-svc-logo .caret{display:inline-block;width:3px;height:28px;border-radius:2px;background:#6FD6E6;animation:caret 1.06s step-end infinite}
+/* ハッシュタグのロゴ（C-1・2026-12-13 C-535 で新しいロゴに）。形はハッシュタグのページ（assets/hashtag-c.css の .htc-logo）と同じ。
+   会社のページは hashtag-c.css を読まないので、ロゴに要る所だけここに写す（ロゴの形を直すときは 2 か所とも）。大きさは --s 1 つで決まる */
+@font-face{font-family:"Unbounded";src:url(/assets/fonts/unbounded-800-hashtag.woff2) format("woff2");font-weight:800;font-style:normal;font-display:swap}
+.co-svc-logo{--s:27px;display:inline-flex;align-items:center;flex:none;gap:.48em;margin:6px 4px 0 0;font-size:var(--s);line-height:1;color:#141414}
+.co-svc-logo .htc-stk{display:inline-flex;align-items:center;gap:.16em;padding:.28em .6em .28em .52em;border-radius:999px;background:#FF5C4D;transform:rotate(-6deg);box-shadow:.16em .16em 0 #141414;flex:none}
+.co-svc-logo .htc-stk img{display:block;width:1.08em;height:1em;margin:0}
+.co-svc-logo .htc-cur{display:block;width:.12em;height:.88em;border-radius:2px;background:#fff;animation:caret 1.06s step-end infinite}
+.co-svc-logo .htc-word{display:flex;flex-direction:column;gap:.12em}
+.co-svc-logo .htc-en{font-family:"Unbounded",sans-serif;font-weight:800;font-size:1.2em;line-height:1;letter-spacing:-.01em;white-space:nowrap}
+.co-svc-logo .htc-ja{font-family:"Noto Sans JP",sans-serif;font-size:.4em;font-weight:700;letter-spacing:.3em;opacity:.75;white-space:nowrap}
 .co-svc .co-svc-head h3,.co-svc .co-svc-head h4{margin:0 0 8px;font-size:24px;font-weight:900;line-height:1.5;color:#1D262E}
 .co-svc .co-svc-head h3 span,.co-svc .co-svc-head h4 span{display:block;margin-top:2px;font-size:14px;font-weight:700;color:#0070B8}
 .co-svc-head p{margin:0;font-size:15px;line-height:1.8;color:#4A5560}
@@ -27,8 +33,7 @@
 @media (max-width:860px){
   .co-svc{padding:28px 20px}
   .co-svc-head{flex-direction:column;gap:18px}
-  .co-svc-logo{height:52px;padding:0 22px;gap:9px}
-  .co-svc-logo .hash{width:23px;height:23px}.co-svc-logo .name{font-size:23px}.co-svc-logo .caret{height:22px}
+  .co-svc-logo{--s:22px;margin:0}
   .co-svc-doors{grid-template-columns:minmax(0,1fr)}
 }
-@media (prefers-reduced-motion:reduce){ .co-svc-doors a,.co-svc-doors a::before,.co-svc .co-door-arw{transition:none} .co-svc-doors a:hover{transform:none} .co-svc-doors a:hover .co-door-arw{transform:translateY(-50%)} .co-svc-logo .caret{animation:none} }
+@media (prefers-reduced-motion:reduce){ .co-svc-doors a,.co-svc-doors a::before,.co-svc .co-door-arw{transition:none} .co-svc-doors a:hover{transform:none} .co-svc-doors a:hover .co-door-arw{transform:translateY(-50%)} .co-svc-logo .htc-cur{animation:none} }

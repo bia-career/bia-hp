@@ -46,7 +46,8 @@
     if (!h1 || Date.now() - t0 > 800) { finish(0); return; } // 準備に時間がかかったときは出さない
     later(function () { finish(200); }, 3300); // 何があっても 3.5 秒で終わる
 
-    var text = h1.textContent, r = h1.getBoundingClientRect(), cs = getComputedStyle(h1);
+    var h1c = h1.cloneNode(true); h1c.querySelectorAll('.hash-ruby').forEach(function (n) { n.remove(); }); // 振り仮名（C-535）は打ち込む文字に入れない
+    var text = h1c.textContent, r = h1.getBoundingClientRect(), cs = getComputedStyle(h1);
     wrap = document.createElement('div');
     wrap.className = 'bintro';
     wrap.setAttribute('aria-hidden', 'true');
@@ -72,7 +73,7 @@
     // 0.1 秒：ロゴがふわっと出る → 0.6 秒：打ち込む（1 文字 45ms）
     later(function () { wrap.classList.add('bintro-in'); }, 100);
     var chars = Array.from(text), step = Math.min(45, 1300 / Math.max(1, chars.length));
-    chars.forEach(function (c, i) { later(function () { typed.innerHTML = chars.slice(0, i + 1).join('').replace(/[&<>]/g, function (x) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[x]; }).replace(/#/g, '<span class="g-hash">#</span>'); }, 600 + step * (i + 1)); });
+    chars.forEach(function (c, i) { later(function () { typed.innerHTML = chars.slice(0, i + 1).join('').replace(/[&<>]/g, function (x) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[x]; }).replace(/#/g, window.BIA_HASH_RUBY || '<span class="g-hash">#</span>'); }, 600 + step * (i + 1)); });
     var endType = 600 + step * chars.length;
     // 打ち終わって 0.2 秒：見出しの位置へ 0.6 秒で動く（ロゴは消える）→ 地の色を 0.3 秒で消して、見出しと入れ替わる
     later(function () { wrap.classList.add('bintro-fly'); box.style.transform = 'none'; }, endType + 200);
