@@ -6,8 +6,8 @@
 .fv-wave{position:absolute;inset:0 0 auto 0;height:clamp(165px,16.8vw,320px);background:image-set(url(/assets/wave-1200.webp) 1x,url(/assets/wave-2400.webp) 2x) center top/cover no-repeat;transform:rotate(180deg);pointer-events:none}
 .fv-copy{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:clamp(80px,8.5vw,136px) 24px 40px}
 .rc-en{margin:0 0 14px;font-family:Poppins,sans-serif;font-weight:500;font-size:14px;letter-spacing:3px;color:var(--muted)}
-/* 大見出し（2026-12-13 C-541）：「誰かの人生を動かして、」で 1 回だけ改行（.nw で途中では折らない）。12 文字の行が画面の幅に収まる大きさまで小さくする */
-.fv-copy h1{margin:0;font-size:clamp(22px,min(max(5.4vw,34px),calc((100vw - 32px) / 12.8)),68px);font-weight:900;line-height:1.35;letter-spacing:1px;color:var(--navy)}
+/* 大見出し（2026-12-13 C-541）：「誰かの未来を本気で考えた日、」で 1 回だけ改行（.nw で途中では折らない）。14 文字の行が画面の幅に収まる大きさまで小さくする */
+.fv-copy h1{margin:0;font-size:clamp(17px,min(max(5.4vw,34px),calc((100vw - 32px) / 15.2)),64px);font-weight:900;line-height:1.35;letter-spacing:1px;color:var(--navy)}
 .rc-fv-sub{margin:18px 0 0;font-size:16px;font-weight:700;color:#0070B8}
 /* 決まっていない所の印 */
 
@@ -40,6 +40,12 @@
 .rc-appeal li{display:flex;gap:24px;align-items:flex-start}
 .rc-appeal .rc-no{font-size:28px;line-height:1.2;letter-spacing:1px}
 .rc-appeal h3{margin:0 0 6px}
+/* 事業内容（2026-12-13 C-542）：カード全体がハッシュタグのページへのリンク。押せる印は右下の → 1 つだけ。マウスを乗せると入口と同じ動き（少し浮く・→ が右へ） */
+a.co-svc.rc-svc-link{position:relative;padding-bottom:56px;text-decoration:none;color:#1D262E;border:1.5px solid transparent;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+a.co-svc.rc-svc-link:hover{transform:translateY(-3px);border-color:#6FB6EA;box-shadow:0 10px 24px rgba(90,111,232,.16)}
+a.co-svc.rc-svc-link:focus-visible{outline:3px solid #0093E9;outline-offset:3px}
+.rc-svc-arw{position:absolute;right:32px;bottom:20px;font-size:24px;line-height:1;color:#1D262E;transition:transform .3s ease}
+a.co-svc.rc-svc-link:hover .rc-svc-arw{transform:translateX(4px)}
 /* こだわりのワーク＆ライフ環境 */
 .rc-env{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}
 .rc-env h4{font-size:19px}
@@ -122,7 +128,8 @@
   .rc-main > section:last-child{padding-bottom:72px}
   .rc-main > section.rc-cont{padding-top:56px}
   .rc-h3{margin-top:44px;font-size:20px}
-  .rc-appeal li{gap:16px}
+  /* 働く魅力（C-541）：スマホでは番号を上に置き、説明文の幅を広く取る（文字は小さくしない） */
+  .rc-appeal li{flex-direction:column;gap:2px}
   .rc-appeal .rc-no{font-size:22px}
 }
 @media (max-width:767px){
@@ -133,5 +140,6 @@
   .rc-entry .btn{width:100%;min-width:0}
 }
 @media (prefers-reduced-motion:reduce){
-  .rc-pnav a,.rc-plus::after{transition:none}
+  .rc-pnav a,.rc-plus::after,a.co-svc.rc-svc-link,.rc-svc-arw{transition:none}
+  a.co-svc.rc-svc-link:hover,a.co-svc.rc-svc-link:hover .rc-svc-arw{transform:none}
 }
