@@ -13,7 +13,7 @@ window.HASHTAG_CONFIG = {
 
   // 企業の方のお問い合わせフォームの送り先（C-547・2026-12-13）。お問い合わせのページ（/contact.html#company）の自前のフォームが、ここへ JSON で送る
   // Piqon が受け取って保存し、担当にメールで知らせる（Piqon 側は組 A が作る。項目・返事の形は docs/HANDOFF.md「企業の方のフォーム」）
-  // 【仮】URL は組 A と決める。空（''）にすると、送るときに「送れませんでした（メール・Google フォームの案内）」を出す
+  // URL は組 A が決める（今は仮）。決まったらこの 1 行を書き換える。空（''）にすると、送るときに「送れませんでした（メール・Google フォームの案内）」を出す
   CORP_INQUIRY_URL: 'https://piqon.bia-career.com/api/public/corp-inquiry',
 
   // 予備の Google フォーム（2026-11 から使っていたもの）。自前のフォームで送れなかったときの案内にだけ使う（data-corp-contact）

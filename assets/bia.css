@@ -78,3 +78,5 @@
 .ct-done .cta-row{justify-content:center!important}
 @media (max-width:767px){.cf2 .row2{grid-template-columns:1fr}.cf2 .send{justify-self:stretch}}
 #ct-company a[href^="mailto:"]{white-space:nowrap}
+.ct-done .text{text-wrap:pretty}
+@media (max-width:767px){.ct-done .text{text-align:left}}
