@@ -119,8 +119,8 @@ body{background:#F4F6F8}
 .cm-v{writing-mode:vertical-rl;transform:translate(-50%,-50%)}
 .cm-bld{fill:#1D262E;opacity:.35}
 .cm-st circle{fill:#1D262E;stroke:#fff;stroke-width:2.5}
-.cm-pulse{fill:#6FB6EA;opacity:.35;transform-origin:156px 244px;transform-box:view-box;animation:cmPulse 2.4s ease-out infinite}
-@keyframes cmPulse{0%{transform:scale(.6);opacity:.5}100%{transform:scale(2.4);opacity:0}}
+.cm-pulse{fill:#6FB6EA;opacity:.35;transform-origin:0 0;animation:cmPulse 2.4s ease-out infinite}
+@keyframes cmPulse{0%{transform:scale(.4);opacity:.45}100%{transform:scale(2.2);opacity:0}}
 .cm-lbs{position:absolute;inset:0;pointer-events:none}
 .cm-lb{position:absolute;white-space:nowrap;font-size:12px;font-weight:700;line-height:1.2;color:var(--navy);text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
 .cm-l{transform:translate(calc(-100% - 10px),-50%)}.cm-r{transform:translate(10px,-50%)}.cm-r.cm-up{transform:translate(10px,-90%)}
@@ -199,14 +199,13 @@ body{background:#F4F6F8}
             <g class="cm-roads cm-main"><path d="M-4 154 L27 192 L72 254 L103 302 L110 336 L112 370"/><path d="M176 247 L184 266 L199 302 L230 353 L240 372"/><path d="M490 78 L404 96 C 360 112, 300 150, 254 182 L178 244 L106 302 L40 354 L-10 394"/></g>
             <rect class="cm-bld" x="73" y="287" width="12" height="12" rx="3"/>
             <g class="cm-st"><circle cx="398" cy="41" r="6"/><circle cx="219" cy="39" r="5"/><circle cx="386" cy="265" r="5"/><circle cx="48" cy="350" r="5"/></g>
-            <!-- 会社＝十二社通りと甲州街道の角（北西）。角が隠れないよう、点を角に置き、ロゴの丸は少し離して線でつなぐ -->
-            <g class="cm-pin">
-              <circle class="cm-pulse" cx="156" cy="244" r="12"/>
-              <path d="M156 244 L104 206" stroke="#5A6FE8" stroke-width="2" stroke-linecap="round"/>
-              <circle cx="156" cy="244" r="7.5" fill="url(#cmPin)" stroke="#fff" stroke-width="3"/>
-              <circle cx="98" cy="202" r="22" fill="url(#cmPin)"/>
-              <circle cx="98" cy="202" r="18.5" fill="#fff"/>
-              <svg x="86.5" y="189" width="23" height="26.6" viewBox="0 0 45 52"><image href="/assets/logo.svg" width="130" height="52"/></svg>
+            <!-- 会社＝十二社通りと甲州街道の角（北西）。ピン（BIA のマーク）の先を角に置く。ピンの形は変えない（廣瀬さん） -->
+            <g class="cm-pin" transform="translate(158 248)">
+              <circle class="cm-pulse" r="18"/>
+              <ellipse cx="0" cy="2" rx="13" ry="4.5" fill="#1D262E" opacity=".14"/>
+              <path d="M0 0 C -6 -10, -26 -22, -26 -42 A 26 26 0 1 1 26 -42 C 26 -22, 6 -10, 0 0Z" fill="url(#cmPin)"/>
+              <circle cx="0" cy="-42" r="18.5" fill="#fff"/>
+              <svg x="-11.5" y="-55" width="23" height="26.6" viewBox="0 0 45 52"><image href="/assets/logo.svg" width="130" height="52"/></svg>
             </g>
           </svg>
           <div class="cm-lbs" aria-hidden="true">
