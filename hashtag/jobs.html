@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>求人一覧｜新卒・20代の就職・転職支援 ハッシュタグ</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="ハッシュタグが紹介する求人の一覧です。職種・勤務地・ハッシュタグで探せます。">
+<meta name="description" content="ハッシュタグが紹介する求人の一覧です。勤務地で探せます。">
 <link rel="canonical" href="https://bia-career.com/hashtag/jobs.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="ハッシュタグ｜新卒・20代の就職・転職支援">
 <meta property="og:title" content="求人一覧｜新卒・20代の就職・転職支援 ハッシュタグ">
-<meta property="og:description" content="ハッシュタグが紹介する求人の一覧です。職種・勤務地・ハッシュタグで探せます。">
+<meta property="og:description" content="ハッシュタグが紹介する求人の一覧です。勤務地で探せます。">
 <meta property="og:url" content="https://bia-career.com/hashtag/jobs.html">
 <meta property="og:image" content="https://bia-career.com/assets/ogp.png">
 <meta property="og:locale" content="ja_JP">
@@ -58,11 +58,9 @@
 </div>
 <section id="list">
   <div class="wrap">
-    <form class="filters" role="search" aria-label="求人の絞り込み（見本）" onsubmit="return false">
-      <label>職種<select id="f-cat"><option>すべて</option><option>営業</option><option>事務</option><option>IT</option><option>販売・サービス</option></select></label>
-      <label>勤務地<select id="f-area"><option>すべて</option><option>東京都</option><option>神奈川県</option><option>大阪府</option><option>そのほか</option></select></label>
+    <form class="filters" id="job-filters" role="search" aria-label="求人の絞り込み" onsubmit="return false" hidden style="margin-bottom:24px">
+      <label>勤務地<select id="f-area"><option value="">すべて</option></select></label>
     </form>
-    <p class="note" style="margin:12px 0 24px">※ 職種・勤務地の絞り込みは見本です（まだ動きません）。求人はすべて例です。</p>
     <div class="grid g3" id="job-list"></div>
   </div>
 </section>
@@ -94,6 +92,6 @@
 <script src="/assets/config.js"></script>
 <script src="/assets/site.js"></script>
 <script src="/assets/jobs.js"></script>
-<script>renderJobsPage(document.getElementById("job-list"), JOBS)</script>
+<script>renderJobsPage(document.getElementById("job-list"), document.getElementById("job-filters"))</script>
 </body>
 </html>

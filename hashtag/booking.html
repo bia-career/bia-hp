@@ -7,6 +7,16 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="ハッシュタグの無料キャリア相談の予約ページです。">
 <meta http-equiv="refresh" content="0; url=https://piqon.bia-career.com/book?ch=hp">
+<script src="/assets/config.js"></script>
+<script>
+// 前の予約の住所（/hashtag/booking.html・/booking.html・/booking）に来た人を、どこから来たか（from）を付けたまま Piqon の予約ページへ送る（C-533）
+// 行き先は config.js の BOOKING_URL。JavaScript が動かないときは上の meta refresh で from なしで移る
+(function () {
+  var base = (window.HASHTAG_CONFIG || {}).BOOKING_URL || 'https://piqon.bia-career.com/book?ch=hp';
+  var from = new URLSearchParams(location.search).get('from');
+  location.replace(base + (from ? (base.indexOf('?') >= 0 ? '&' : '?') + 'from=' + encodeURIComponent(from) : ''));
+})();
+</script>
 <link rel="canonical" href="https://bia-career.com/hashtag/booking.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="ハッシュタグ｜新卒・20代の就職・転職支援">
