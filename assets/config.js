@@ -1,7 +1,7 @@
 // ホームページの設定（1 か所）。「無料でキャリア相談」の行き先はここだけで変える
-// 予約ページ（Caddie の中に作る）ができたら、その URL に書き換える。URL に個人情報は入れない
+// 予約ページは Piqon の /book（2026-12-04 本番。ch=hp でホームページ経由の予約になる）。URL に個人情報は入れない
 window.HASHTAG_CONFIG = {
-  BOOKING_URL: '/booking.html',
+  BOOKING_URL: 'https://piqon.bia-career.com/book?ch=hp',
 
   // LINE の相談の行き先（1 か所）。ホームページ専用の経路（2026-11）
   // リンクに data-line を付けると、ここの URL になる（相談の帯・よくある質問の答えの中）
