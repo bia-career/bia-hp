@@ -11,8 +11,12 @@ window.HASHTAG_CONFIG = {
   // リンクに data-line を付けると、ここの URL になる（相談の帯・よくある質問の答えの中）
   LINE_URL: 'https://lin.ee/qq1v7gG',
 
-  // 企業の方のお問い合わせの行き先（Google フォーム。2026-11）。新しいタブで開く
-  // リンクに data-corp-contact を付けると、ここの URL になる（企業の方へ・お問い合わせの「企業の方」）。メール info@bia-career.com は補足として残す
+  // 企業の方のお問い合わせフォームの送り先（C-547・2026-12-13）。お問い合わせのページ（/contact.html#company）の自前のフォームが、ここへ JSON で送る
+  // Piqon が受け取って保存し、担当にメールで知らせる（Piqon 側は組 A が作る。項目・返事の形は docs/HANDOFF.md「企業の方のフォーム」）
+  // 【仮】URL は組 A と決める。空（''）にすると、送るときに「送れませんでした（メール・Google フォームの案内）」を出す
+  CORP_INQUIRY_URL: 'https://piqon.bia-career.com/api/public/corp-inquiry',
+
+  // 予備の Google フォーム（2026-11 から使っていたもの）。自前のフォームで送れなかったときの案内にだけ使う（data-corp-contact）
   CORP_CONTACT_URL: 'https://docs.google.com/forms/d/e/1FAIpQLSdxHrxVS_SncdiXlNGNjn_Nxk2ewwiHd40cv8X9rzTHxWgQIA/viewform',
 
   // 採用ページ（recruit.html）の「エントリー」の行き先。new＝新卒の方、career＝中途の方
