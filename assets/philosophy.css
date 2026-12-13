@@ -8,6 +8,7 @@
 /* 「#」の振り仮名（2026-12-13 C-535）：#の真下・中央に、とても小さな「ハッシュタグ」。行の高さは変えない（下へ重ねて置く）。色は本文と同じ紺黒 */
 .hash-r{position:relative;display:inline-block}
 .hash-ruby{position:absolute;left:50%;top:97%;transform:translateX(-50%);font-size:max(6px,.09em);font-weight:700;line-height:1;letter-spacing:.08em;white-space:nowrap;color:#1D262E;-webkit-text-fill-color:#1D262E;pointer-events:none}
+.co-purpose .hash-ruby{font-size:max(6px,.1064em)}
 .philo-h .g-hash,.co-purpose .g-hash{background:linear-gradient(135deg,#7FE3DC 0%,#6FB6EA 50%,#5A6FE8 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding-right:.04em}
 /* .card p（site.css）より強くするため、.card .philo-… も書く */
 /* 会社概要の PURPOSE（大きめ） */

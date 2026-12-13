@@ -31,10 +31,6 @@
 .rc-no{margin:0;font-size:15px;font-weight:600;letter-spacing:2px;color:#0070B8}
 
 /* 私たちの考え方 */
-.rc-philo{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:0}
-.rc-philo dt{font-size:16px;font-weight:900}
-.rc-philo dt .en{display:block;font-weight:600;font-size:13px;letter-spacing:3px;color:#0070B8}
-.rc-philo dd{margin:10px 0 0;font-size:16px;font-weight:700;line-height:1.7;color:var(--ink)}
 /* 働く魅力 */
 .rc-appeal{display:grid;gap:16px}
 .rc-appeal li{display:flex;gap:24px;align-items:flex-start}
