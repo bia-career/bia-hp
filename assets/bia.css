@@ -51,13 +51,11 @@
 /* お問い合わせ（企業の方）のフォーム（C-547・2026-12-13）。動きは assets/corp-form.js */
 .cf2{margin-top:22px;display:grid;gap:18px}
 .cf2[hidden],.cf2-box[hidden],.ct-done[hidden]{display:none}
-.cf2-lead{margin:0}
 .cf2 .row2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .cf2 .fld{min-width:0}
 .cf2 label{display:block;font-size:14px;font-weight:700;color:var(--ink)}
 .cf2 .req,.cf2 .opt{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;line-height:1.5;vertical-align:1px}
 .cf2 .req{background:var(--navy);color:#fff}.cf2 .opt{background:var(--line);color:var(--sub)}
-.cf2-lead .req{margin:0 2px}
 .cf2 input[type=text],.cf2 input[type=email],.cf2 input[type=tel],.cf2 select,.cf2 textarea{display:block;width:100%;box-sizing:border-box;margin-top:8px;font:inherit;font-size:16px;font-weight:400;padding:12px 14px;border:1px solid #CBD7E0;border-radius:12px;background:#fff;color:var(--ink)}
 .cf2 select{appearance:none;-webkit-appearance:none;padding-right:40px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%231D262E' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 16px center}
 .cf2 input:focus-visible,.cf2 select:focus-visible,.cf2 textarea:focus-visible{outline:2px solid var(--caret-on-white);outline-offset:1px;border-color:var(--caret-on-white)}
