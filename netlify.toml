@@ -104,15 +104,16 @@
   status = 301
   force = true
 
+# 2026-12-14：コラムのページは消した（どこからもリンクが無く「準備中」のままだったため）。古い住所はハッシュタグのトップへ
 [[redirects]]
   from = "/column.html"
-  to = "/hashtag/column.html"
+  to = "/hashtag/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/column"
-  to = "/hashtag/column.html"
+  to = "/hashtag/"
   status = 301
   force = true
 
@@ -126,5 +127,17 @@
 [[redirects]]
   from = "/hashtag/about"
   to = "/hashtag/#about"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/hashtag/column.html"
+  to = "/hashtag/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/hashtag/column"
+  to = "/hashtag/"
   status = 301
   force = true

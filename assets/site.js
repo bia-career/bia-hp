@@ -8,9 +8,9 @@
   // スクロールしたら html に .hd-scrolled（ロゴの下の 1 行を消す・ロゴを小さく・影）。一番上に戻ったら外す
   var ticking = false;
   // 運営会社のページの BIA のロゴは、紺のフッターに重なっている間だけ白にする（html に .hd-on-dark）
-  // 見出しとの重なりを見るロゴ：BIA のロゴ（全ページのヘッダー）。重なったら .is-faded を付ける
-  var bia = hd.querySelector('.hd-bia img'), foot = document.querySelector('footer');
-  var fadeLogos = [].slice.call(hd.querySelectorAll('.hd-bia'));
+  // 見出しとの重なりを見るロゴ：会社のページは BIA のロゴ、ハッシュタグのページはハッシュタグのロゴ（.htc-logo。2026-12 案 C）。重なったら .is-faded を付ける
+  var bia = hd.querySelector('.hd-bia img, .htc-logo'), foot = document.querySelector('footer');
+  var fadeLogos = [].slice.call(hd.querySelectorAll('.hd-bia, .htc-logo'));
   // ロゴが見出し（h1〜h3・大きな英字の見出し）の文字に重なっている間だけ、そのロゴをうすくする。本文・カード・表では変えない
   var heads = fadeLogos.length ? [].slice.call(document.querySelectorAll('h1, h2, h3, .en-big')).filter(function (h) { return !h.closest('.hd, footer'); }) : [];
   var range = document.createRange();
@@ -37,7 +37,7 @@
     // 一番上（スクロールしていないとき）はうすくしない。スクロールし始めてから重なりを見る
     var any = false;
     fadeLogos.forEach(function (el) {
-      var on = window.scrollY > 4 && onHead((el.querySelector('img') || el).getBoundingClientRect());
+      var on = window.scrollY > 4 && onHead((el.classList.contains('hd-bia') ? el.querySelector('img') : el).getBoundingClientRect());
       el.classList.toggle('is-faded', on); if (on) any = true;
     });
     root.classList.toggle('hd-on-head', any);
@@ -175,4 +175,19 @@
   var u = (window.HASHTAG_CONFIG || {}).CORP_CONTACT_URL;
   if (!u) return;
   document.querySelectorAll('a[data-corp-contact]').forEach(function (a) { a.href = u; });
+})();
+
+// C-545：「他の転職支援との違い」の絵（#cf）。画面に半分ほど入ったら 1 回だけ動かす（.cf-wait → .cf-go）
+// 動きを減らす設定・IntersectionObserver が無いときは何もしない（最初から完成形）。はじめから見えているときも動かす（絵の意味が動きにあるため）
+(function () {
+  var f = document.getElementById('cf');
+  if (!f || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  f.classList.add('cf-wait');
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      f.classList.remove('cf-wait'); f.classList.add('cf-go'); io.disconnect();
+    });
+  }, { threshold: 0.45 });
+  io.observe(f);
 })();

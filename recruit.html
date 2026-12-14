@@ -22,11 +22,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
-<link rel="preload" href="/assets/fonts/jetbrains-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/header.css">
 <link rel="stylesheet" href="/assets/recruit.css">
+<link rel="stylesheet" href="/assets/form.css">
 <link rel="stylesheet" href="/assets/svc-card.css">
-<link rel="stylesheet" href="/assets/philosophy.css">
 </head>
 <body>
 <!-- 採用ページ（BIA のページ）。決まりは docs/DESIGN-SPEC.md 12 章。【仮】の所は、決まったら文を差し替える -->
@@ -42,9 +41,9 @@
         <ul class="hd-list">
           <li class="hd-sv"><button class="hd-top hd-sv-btn" type="button" aria-expanded="false" aria-controls="hd-sv-list"><span lang="en">SERVICE</span><span class="sr">（事業）</span><span class="hd-arw" aria-hidden="true"></span></button>
             <ul class="hd-drop" id="hd-sv-list"><li><a href="/hashtag/">ハッシュタグ（新卒・20代の就職・転職支援）</a></li><li><a href="/corp.html">企業の方へ（人材紹介・採用コンサルティング）</a></li></ul></li>
-          <li><a class="hd-top" href="/company.html"><span lang="en">ABOUT US</span><span class="sr">（会社概要）</span></a></li><li><a class="hd-top" href="/recruit.html" aria-current="page"><span lang="en">RECRUIT</span><span class="sr">（採用情報）</span></a></li>
+          <li><a class="hd-top" href="/company.html"><span lang="en">COMPANY</span><span class="sr">（会社概要）</span></a></li><li><a class="hd-top" href="/recruit.html" aria-current="page"><span lang="en">RECRUIT</span><span class="sr">（採用情報）</span></a></li>
         </ul>
-        <a class="hd-cta" href="https://forms.gle/y8prBTsdwqu2tVwK9" data-entry="new" target="_blank" rel="noopener">エントリー<span class="sr">（応募フォームが新しいタブで開きます）</span></a>
+        <a class="hd-cta" href="#entry" data-entry-go>エントリー</a>
       </nav>
       <button class="hd-menu" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="gnav"><span></span></button>
     </div>
@@ -52,14 +51,14 @@
 </header>
   <div class="fv-copy">
     <p class="rc-en" lang="en">RECRUIT</p>
-    <h1>若者の可能性を、<br>仕事にする。</h1>
+    <h1><span class="nw">誰かの未来を本気で考えた日、</span><br><span class="nw">自分の未来が動き出す。</span></h1>
     <p class="rc-fv-sub">株式会社ビア 採用情報（新卒・中途）</p>
   </div>
 </div>
 
 <main>
 <nav class="rc-pnav" aria-label="このページの中のメニュー">
-  <a href="#philosophy"><span lang="en">PHILOSOPHY</span><span class="sr">（私たちの考え方）</span></a>
+  <a href="#appeal"><span lang="en">WHY BIA</span><span class="sr">（働く魅力）</span></a>
   <a href="#workstyle"><span lang="en">WORK STYLE</span><span class="sr">（働き方）</span></a>
   <a href="#jobs"><span lang="en">JOBS</span><span class="sr">（募集職種）</span></a>
   <a href="#entry"><span lang="en">ENTRY</span><span class="sr">（エントリー）</span></a>
@@ -68,44 +67,31 @@
 <div class="rc-layout">
 <div class="rc-main">
 
-<!-- ===== PHILOSOPHY（私たちの考え方） ===== -->
-<section id="philosophy" data-toc="philosophy">
-  <div class="sec-head"><p class="en-big" aria-hidden="true">PHILOSOPHY</p><h2>私たちの考え方</h2></div>
-  <dl class="rc-philo">
-    <div class="card"><dt><span class="en" lang="en">PURPOSE</span>パーパス</dt><dd><p class="philo-h" data-philo="purpose" data-philo-hash>人生に、<span class="g-hash">#</span>を。</p><p class="philo-tags" data-philo="purpose-tags"><span class="tag">#家族と過ごす夕方</span><span class="tag">#仲間と笑う月曜日</span><span class="tag">#旅するように働く</span></p><p class="philo-t" data-philo="purpose-text">人生に#があると、働くことは物語になる。</p></dd></div>
-    <div class="card"><dt><span class="en" lang="en">VISION</span>ビジョン</dt><dd><p class="philo-h" lang="en" data-philo="vision">Open market, open you.</p><p class="philo-t" data-philo="vision-text">知らないから、選べなかった。見えないから、あきらめていた。<br>市場がひらけば、あなたはもっと遠くへ行ける。</p></dd></div>
-    <div class="card"><dt><span class="en" lang="en">MISSION</span>ミッション</dt><dd><p class="philo-h" data-philo="mission">地図は渡す。背中も押す。旅は、あなたが選ぶ。</p><p class="philo-t" data-philo="mission-text">求人の裏側も、自分の市場価値も、全部伝える。そのうえで決めるのは、いつもあなた。</p></dd></div>
-  </dl>
-
-</section>
-
-<!-- ===== 働く魅力（私たちの考え方のあと） ===== -->
+<!-- ===== 働く魅力（2026-12-13：前にあった PHILOSOPHY〔パーパス・ビジョン・ミッション〕は消した。会社のトップ・会社概要とほぼ同じになるため） ===== -->
 <section id="appeal" data-toc="appeal">
   <div class="sec-head"><p class="en-big" aria-hidden="true">WHY BIA</p><h2>働く魅力</h2></div>
+  <!-- 2026-12-13 C-541（廣瀬さんの決定・一字も変えない）。見出しは .nw のまとまりの間でだけ折る -->
   <ol class="rc-appeal">
-    <li class="card"><p class="en rc-no">01</p><div><h3>20代から裁量が大きい</h3><p>年齢や入社歴に関係なく、成果を出した人に大きな仕事を任せます。</p></div></li>
-    <li class="card"><p class="en rc-no">02</p><div><h3>会社の成長を一緒につくれる</h3><p>設立 6 年目のいまだからこそ、仕組みや文化を自分の手でつくれます。</p></div></li>
-    <li class="card"><p class="en rc-no">03</p><div><h3>人の人生に深く関われる</h3><p>一人ひとりの「叶えたい未来」に向き合い、人生の分岐点を支える仕事です。</p></div></li>
+    <li class="card"><p class="en rc-no">01</p><div><h3><span class="nw">肩書きより先に、</span><span class="nw">打席が来る。</span></h3><p>年齢や社歴より、手を挙げた人に大きな仕事を。職種を越えた挑戦も、駆け上がるキャリアも、ここから。</p></div></li>
+    <li class="card"><p class="en rc-no">02</p><div><h3><span class="nw">地図にない場所へ、</span><span class="nw">全員で。</span></h3><p>グループで目指すのは、売上100億。一人ひとりの熱が重なって、まだ誰も見たことのない景色を見る。</p></div></li>
+    <li class="card"><p class="en rc-no">03</p><div><h3><span class="nw">「あなたがいたから」が、</span><span class="nw">仕事の答えになる。</span></h3><p>求職者の人生も、企業の未来も、一つの出会いで大きく変わる。その真ん中にいるのは、ほかの誰でもないあなた。</p></div></li>
   </ol>
 </section>
 
-<!-- ===== PHILOSOPHY の続き：事業内容 ===== -->
-<section id="business" class="rc-cont" data-toc="philosophy">
+<!-- ===== 働く魅力の続き：事業内容 ===== -->
+<section id="business" class="rc-cont" data-toc="appeal">
   <h3 class="rc-h3">事業内容</h3>
-  <!-- 事業は「ハッシュタグ」1 つ（求職者向け・企業向けの両方を持つ）。大きなカード 1 枚に、入口を 2 つ -->
-  <div class="co-svc card">
+  <!-- 2026-12-13 C-542：採用ページはハッシュタグ（求職者向け）だけ。カード全体を押すとハッシュタグのページへ（入口 2 つはやめた）。会社のトップ・運営会社のカードは今のまま -->
+  <a class="co-svc card rc-svc-link" href="/hashtag/">
     <div class="co-svc-head">
-      <span class="co-svc-logo" role="img" aria-label="hashtag"><svg class="hash" viewBox="0 0 40 40" width="22" height="22" aria-hidden="true"><g stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none"><line x1="17" y1="6" x2="13" y2="34"/><line x1="28" y1="6" x2="24" y2="34"/><line x1="8" y1="15" x2="34" y2="15"/><line x1="6" y1="25" x2="32" y2="25"/></g></svg><span class="name">hashtag</span><span class="caret" aria-hidden="true"></span></span>
+      <span class="co-svc-logo" role="img" aria-label="hashtag（ハッシュタグ）"><span class="htc-stk" aria-hidden="true"><img src="/assets/hashtag-mark.svg" alt="" width="27" height="25"><span class="htc-cur"></span></span><span class="htc-word" aria-hidden="true"><span class="htc-en">hashtag</span><span class="htc-ja">ハッシュタグ</span></span></span>
       <div>
-        <h4>ハッシュタグ<span>新卒・20代の就職・転職支援／人材紹介・採用コンサルティング</span></h4>
-        <p>求職者の「叶えたい未来」と、企業の採用をつなぐサービスです。新卒・第二新卒・既卒・フリーターの方にはキャリア設計から始める就職・転職支援を、企業には人材紹介・採用コンサルティングを行います。</p>
+        <h4>ハッシュタグ<span>新卒・20代の就職・転職支援</span></h4>
+        <p>一人ひとりの「叶えたい未来」から仕事を探す、就職・転職支援サービスです。新卒・第二新卒・既卒・フリーターの方に、キャリア設計から始める就職・転職支援を行います。</p>
       </div>
     </div>
-    <div class="co-svc-doors">
-      <a href="/hashtag/"><span class="co-biz-label" lang="en">FOR JOB SEEKERS</span><strong>求職者の方</strong><span>新卒・20代の就職・転職支援</span><span class="co-door-arw" aria-hidden="true">→</span></a>
-      <a href="/corp.html"><span class="co-biz-label" lang="en">FOR BUSINESS</span><strong>企業の方</strong><span>人材紹介・採用コンサルティング</span><span class="co-door-arw" aria-hidden="true">→</span></a>
-    </div>
-  </div>
+    <span class="rc-svc-arw" aria-hidden="true">→</span>
+  </a>
 </section>
 
 <!-- ===== WORK STYLE ===== -->
@@ -113,13 +99,13 @@
   <div class="sec-head"><p class="en-big" aria-hidden="true">WORK STYLE</p><h2>働き方</h2></div>
 
   <h3 class="rc-h3">こだわりのワーク＆ライフ環境</h3>
+  <!-- 2026-12-13 C-543（廣瀬さんの決定・一字も変えない）。PC は上に 3 つ・下に 2 つ（下の 2 つは幅を広げて端までそろえる） -->
   <ol class="rc-env">
-    <li class="card"><p class="en rc-no">01</p><h4>学びへの投資</h4><p>NewsPicks を会社で契約し、読み放題。仕事に役立つ本は会社が買います。</p></li>
-    <li class="card"><p class="en rc-no">02</p><h4>1on1 制度</h4><p>月 1 回、上司と 1 対 1 で、目標とキャリアをじっくり話します。</p></li>
-    <li class="card"><p class="en rc-no">03</p><h4>成果が返るインセンティブ</h4><p>成果はインセンティブとしてしっかり還元します。頑張った分、しっかり稼げます。</p></li>
-    <li class="card"><p class="en rc-no">04</p><h4>土日祝休み</h4><p>年間休日 125 日。</p></li>
-    <li class="card"><p class="en rc-no">05</p><h4>ワーケーション・社員旅行</h4><p>チームで出かけ、仕事も遊びも本気で。</p></li>
-    <li class="card"><p class="en rc-no">06</p><h4>歓迎会・社内イベント</h4><p>新しい仲間を全員で迎えます。</p></li>
+    <li class="card"><p class="en rc-no">01</p><h4>学びに、投資する</h4><p>NewsPicks を会社で契約し、読み放題。仕事に役立つ本は、会社が買います。</p></li>
+    <li class="card"><p class="en rc-no">02</p><h4>キャリアを、一緒に設計する</h4><p>「3 年で独立」など一人ひとりのゴールから逆算して計画をつくり、毎月の 1on1 で進み具合を確かめます。</p></li>
+    <li class="card"><p class="en rc-no">03</p><h4>成果は、毎月還元する</h4><p>インセンティブは毎月。頑張った分が、その月にしっかり返ってきます。</p></li>
+    <li class="card"><p class="en rc-no">04</p><h4>オフも、自分らしく過ごす</h4><p>土日祝休み・年間休日 125 日。仕事に集中する分、プライベートも充実させられます。</p></li>
+    <li class="card"><p class="en rc-no">05</p><h4>チームで、本気で楽しむ</h4><p>ワーケーションや社員旅行で、チームで出かけます。仕事も遊びも本気で。</p></li>
   </ol>
 
   <h3 class="rc-h3">オフィス</h3>
@@ -132,7 +118,7 @@
   </ul>
 </section>
 
-<!-- ===== 数字から見るカルチャー（5 つ。数字は廣瀬さんの決定。作らない） ===== -->
+<!-- ===== 数字から見るカルチャー（4 つ。数字は廣瀬さんの決定。作らない。2026-12-13 C-543 で「上司との 1on1」を消した） ===== -->
 <section id="culture" data-toc="culture">
   <div class="sec-head"><p class="en-big" aria-hidden="true">CULTURE</p><h2>数字から見るカルチャー</h2></div>
   <p class="rc-asof">2026 年 11 月時点</p>
@@ -141,7 +127,6 @@
     <li class="card"><p class="rc-num"><span class="rc-pre">約</span><span class="en">27</span><small>歳</small></p><h3>平均年齢</h3></li>
     <li class="card"><p class="rc-num"><span class="rc-pre">約</span><span class="en">60</span><small>%</small></p><h3>20代の割合</h3></li>
     <li class="card"><p class="rc-num"><span class="en">125</span><small>日</small></p><h3>年間休日</h3></li>
-    <li class="card"><p class="rc-num"><span class="rc-pre">月</span><span class="en">1</span><small>回</small></p><h3>上司との 1on1</h3></li>
   </ul>
 </section>
 
@@ -168,19 +153,45 @@
     <details><summary>未経験でも活躍できますか？</summary><p>はい。人材業界での経験が長いマネジメント陣が直接育てます。さらに、社内のノウハウを AI に蓄えた独自のシステムがあり、先輩や上司を待たずに、いつでも答えにたどり着けます。教育の仕組みには自信があります。</p></details>
     <details><summary>新卒・若手でも、大きな仕事を任せてもらえますか？</summary><p>任せます。年功序列はなく、役職や入社歴に関係なく抜擢するカルチャーです。新卒でもインターンでも、成果を出している人にボールを渡します。</p></details>
     <details><summary>少人数の会社で、どんな働き方をしていますか？</summary><p>社内の業務の多くを AI で自動化し、手間を減らしています。そのぶん、求職者や企業と向き合う時間と、成果を出すための時間に集中できます。</p></details>
-    <details><summary>目標や評価はどう決まりますか？</summary><p>高い目標を本気で目指すメンバーが集まっています。楽な環境ではありませんが、出した成果は評価とインセンティブでしっかり返ります。</p></details>
     <details><summary>どんな人が向いていますか？</summary><p>高い目標に本気で挑み、自分で考えて動ける人。20代のうちに圧倒的に成長したい人です。</p></details>
     <details><summary>その先のキャリアはどうなりますか？</summary><p>成果を出せば、入社歴に関係なく、マネジメントや新しい事業を任せます。会社の成長が、そのままあなたの挑戦の場になります。</p></details>
   </div>
 </section>
 
-<!-- ===== ENTRY（行き先は assets/config.js の RECRUIT_ENTRY_URL） ===== -->
+<!-- ===== ENTRY（2026-12-14：Google フォームをやめ、ページの中のフォームに。送り先は Piqon〔assets/config.js の RECRUIT_ENTRY_POST_URL〕。動きは assets/entry-form.js） ===== -->
 <section id="entry" data-toc="entry">
   <div class="sec-head"><p class="en-big" aria-hidden="true">ENTRY</p><h2>エントリー</h2></div>
-  <p class="text">カジュアルな面談も可能です。お気軽にお問い合わせください。</p>
-  <div class="rc-entry">
-    <a class="btn btn-main" href="https://forms.gle/y8prBTsdwqu2tVwK9" data-entry="new" target="_blank" rel="noopener">新卒の方<span class="sr">（応募フォームが新しいタブで開きます）</span></a>
-    <a class="btn btn-main" href="https://forms.gle/y8prBTsdwqu2tVwK9" data-entry="career" target="_blank" rel="noopener">中途の方<span class="sr">（応募フォームが新しいタブで開きます）</span></a>
+  <div class="card line rc-entry-card" id="rc-entry-box">
+    <p class="cf2-nojs text" style="margin:0">フォームを使うには JavaScript を有効にしてください。メール（<a href="mailto:info@bia-career.com">info@bia-career.com</a>）でも受け付けています。</p>
+    <form class="cf2" id="entry-form" novalidate hidden>
+      <fieldset id="ef-type" aria-describedby="ef-type-e"><legend>応募の区分<span class="req">必須</span></legend>
+        <div class="pills"><label><input type="radio" name="type" value="new">新卒</label><label><input type="radio" name="type" value="career">中途</label></div>
+        <p class="err" id="ef-type-e"></p></fieldset>
+      <div class="fld"><label for="ef-job">希望の職種<span class="req">必須</span></label><select id="ef-job" name="job" required aria-describedby="ef-job-e"><option value="">選んでください</option></select><p class="err" id="ef-job-e"></p></div>
+      <div class="row2">
+        <div class="fld"><label for="ef-name">お名前<span class="req">必須</span></label><input id="ef-name" name="name" type="text" autocomplete="name" maxlength="60" placeholder="例：山田 太郎" required aria-describedby="ef-name-e"><p class="err" id="ef-name-e"></p></div>
+        <div class="fld"><label for="ef-kana">ふりがな<span class="req">必須</span></label><input id="ef-kana" name="kana" type="text" maxlength="60" placeholder="例：やまだ たろう" required aria-describedby="ef-kana-e"><p class="err" id="ef-kana-e"></p></div>
+      </div>
+      <div class="row2">
+        <div class="fld"><label for="ef-email">メールアドレス<span class="req">必須</span></label><input id="ef-email" name="email" type="email" autocomplete="email" maxlength="254" inputmode="email" placeholder="例：yamada@example.com" required aria-describedby="ef-email-e"><p class="err" id="ef-email-e"></p></div>
+        <div class="fld"><label for="ef-tel">電話番号<span class="req">必須</span></label><input id="ef-tel" name="tel" type="tel" autocomplete="tel" maxlength="20" inputmode="tel" placeholder="例：090-1234-5678" required aria-describedby="ef-tel-e"><p class="err" id="ef-tel-e"></p></div>
+      </div>
+      <div class="row2" data-for="new">
+        <div class="fld"><label for="ef-school">学校名・学部・学科<span class="req">必須</span></label><input id="ef-school" name="school" type="text" maxlength="100" placeholder="例：〇〇大学 経済学部 経済学科" aria-describedby="ef-school-e"><p class="err" id="ef-school-e"></p></div>
+        <div class="fld"><label for="ef-grad">卒業（予定）年月<span class="req">必須</span></label><input id="ef-grad" name="grad" type="text" maxlength="20" placeholder="例：2028年3月" aria-describedby="ef-grad-e"><p class="err" id="ef-grad-e"></p></div>
+      </div>
+      <div class="fld" data-for="career"><label for="ef-work">いま（直近）のお仕事<span class="opt">任意</span></label><input id="ef-work" name="work" type="text" maxlength="100" placeholder="例：〇〇株式会社 法人営業（3年）"></div>
+      <div class="fld"><label for="ef-message">志望の動機・聞いてみたいこと<span class="opt">任意</span></label><textarea id="ef-message" name="message" maxlength="3000" placeholder="気になっていること、聞いてみたいことなど、ご自由にお書きください。"></textarea></div>
+      <div class="hp" aria-hidden="true"><label for="ef-website">ウェブサイト（入力しないでください）</label><input id="ef-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+      <div class="fld"><label class="agree"><input id="ef-agree" name="agree" type="checkbox" required aria-describedby="ef-agree-e"><span><a href="/privacy.html" target="_blank" rel="noopener">プライバシーポリシー<span class="sr">（新しいタブで開きます）</span></a>に同意する</span></label><p class="err" id="ef-agree-e"></p></div>
+      <button class="btn btn-main send" type="submit">エントリーする</button>
+      <p class="cf2-fail" id="ef-fail" role="alert" hidden>送れませんでした。時間をおいてもう一度お試しいただくか、メール（<a href="mailto:info@bia-career.com">info@bia-career.com</a>）または <a href="https://forms.gle/y8prBTsdwqu2tVwK9" data-entry-fallback target="_blank" rel="noopener">Google フォーム<span class="sr">（新しいタブで開きます）</span></a>でお送りください。</p>
+    </form>
+    <div class="ct-done" id="entry-done" role="status" tabindex="-1" hidden>
+      <div class="ok" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M5 12.5l4.2 4.2L19 7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h3 style="margin:0;font-size:24px;font-weight:900;word-break:keep-all">エントリーを<wbr>受け付けました</h3>
+      <p class="text" style="margin:14px auto 0;max-width:34em">ありがとうございます。ご入力のメールアドレスに、受け付けのメールをお送りしました。内容を確かめて、担当からご連絡します。メールが届かないときは、<a href="mailto:info@bia-career.com">info@bia-career.com</a> までお知らせください。</p>
+    </div>
   </div>
 </section>
 
@@ -189,7 +200,6 @@
 <!-- パソコン（1,100px 以上）だけ右に固定の目次。今読んでいる区画を青に -->
 <aside class="rc-toc" aria-label="このページの目次">
   <ul>
-    <li><a href="#philosophy">PHILOSOPHY</a></li>
     <li><a href="#appeal">働く魅力</a></li>
     <li><a href="#workstyle">WORK STYLE</a></li>
     <li><a href="#culture">数字から見るカルチャー</a></li>
@@ -212,18 +222,18 @@
     </div>
     <nav class="ft-nav" aria-label="フッター">
       <div class="ft-col"><p class="ft-h" lang="en">SERVICE</p><a href="/hashtag/">ハッシュタグ（新卒・20代の就職・転職支援）</a><a href="/corp.html">企業の方へ（人材紹介・採用コンサルティング）</a></div>
-      <div class="ft-col"><a class="ft-h" href="/company.html"><span lang="en">ABOUT US</span><small>会社概要</small></a><a class="ft-h" href="/recruit.html"><span lang="en">RECRUIT</span><small>採用情報</small></a><a class="ft-h" href="/contact.html"><span lang="en">CONTACT</span><small>お問い合わせ</small></a></div>
+      <div class="ft-col"><a class="ft-h" href="/company.html"><span lang="en">COMPANY</span><small>会社概要</small></a><a class="ft-h" href="/recruit.html"><span lang="en">RECRUIT</span><small>採用情報</small></a><a class="ft-h" href="/contact.html"><span lang="en">CONTACT</span><small>お問い合わせ</small></a></div>
       <div class="ft-col"><a href="/privacy">プライバシーポリシー</a></div>
     </nav>
   </div>
 </footer>
 
 <!-- 採用ページだけ：スマホの下のボタンは「エントリー」（ENTRY の区画へ） -->
-<div class="sticky-cta"><a class="btn btn-main" href="https://forms.gle/y8prBTsdwqu2tVwK9" data-entry="new" target="_blank" rel="noopener">エントリー<span class="sr">（応募フォームが新しいタブで開きます）</span></a></div>
+<div class="sticky-cta"><a class="btn btn-main" href="#entry" data-entry-go>エントリー</a></div>
 <script src="/assets/config.js"></script>
 <script src="/assets/site.js"></script>
 <script src="/assets/recruit-jobs.js"></script>
 <script src="/assets/recruit.js"></script>
-<script src="/assets/philosophy.js"></script>
+<script src="/assets/entry-form.js"></script>
 </body>
 </html>

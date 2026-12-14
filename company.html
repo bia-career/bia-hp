@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* 会社概要（BIA）のページ。波・ロゴ → パーパス（文は assets/philosophy.js）から始まる */
+/* 会社概要（BIA）のページ。波・ロゴ → 会社概要（表＋所在地の地図の絵）だけ（2026-12-13：パーパス・事業内容は消した） */
 :root{--navy:#1D262E;--caret:#6FD6E6;--caret-on-white:#0093E9;--ink:#1D262E;--sub:#4A5560;--muted:#5F6B76;--bg2:#F3F6F8;--line:#E3EAEF;
   --g-text:linear-gradient(90deg,#0093E9 0%,#87E1E1 100%)}
 *{box-sizing:border-box}
@@ -95,17 +95,46 @@ body{background:#F4F6F8}
 @media (prefers-reduced-motion: reduce){.js-reveal .rv{opacity:1;transform:none;transition:none}}
 @media (max-width:860px){.sec-head .en-big{font-size:40px}.sec-head{margin-bottom:28px}}
 
-.sticky-cta{display:none}
-@media (max-width:767px){
-  .sticky-cta{display:block;position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(244,246,248,.94);border-top:1px solid var(--line)}
-  .sticky-cta .btn-main{display:flex;width:100%;min-height:52px;align-items:center;justify-content:center;border-radius:999px;background:var(--navy);color:#fff;font-weight:700;text-decoration:none}
-  body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
-}
+/* 会社概要＋地図の絵（2026-12-13） */
+.co-sec{padding-top:clamp(120px,12vw,160px)}
+.co-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.co-grid dl.co{align-self:start;grid-template-columns:auto 1fr}
+.co-grid dl.co dt{white-space:nowrap}
+.co-map{margin:0;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.co-map-art{position:relative;aspect-ratio:4/3;overflow:hidden}
+.co-map-art > svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cm-green{fill:#C9EDE3}
+.cm-rail path{fill:#fff;opacity:.75}.cm-rail .cm-rail-c{fill:none;stroke:#1D262E;stroke-width:1.4;stroke-dasharray:6 5;opacity:.35}
+.cm-roads path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.cm-sub path{stroke:#fff;stroke-width:6}
+.cm-main path{stroke:#fff;stroke-width:13}
+.cm-mid path{stroke:#fff;stroke-width:9}
+.cm-v{writing-mode:vertical-rl;transform:translate(-50%,-50%)}
+.cm-bld{fill:#1D262E;opacity:.35}
+.cm-st circle{fill:#1D262E;stroke:#fff;stroke-width:2.5}
+.cm-pulse{fill:#6FB6EA;opacity:.35;transform-origin:0 0;animation:cmPulse 2.4s ease-out infinite}
+@keyframes cmPulse{0%{transform:scale(.4);opacity:.45}100%{transform:scale(2.2);opacity:0}}
+.cm-lbs{position:absolute;inset:0;pointer-events:none}
+.cm-lb{position:absolute;white-space:nowrap;font-size:12px;font-weight:700;line-height:1.2;color:var(--navy);text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
+.cm-l{transform:translate(calc(-100% - 10px),-50%)}.cm-r{transform:translate(10px,-50%)}.cm-r.cm-up{transform:translate(10px,-90%)}
+.cm-c{transform:translate(-50%,-50%)}
+.cm-s{font-size:11px;font-weight:500;color:var(--sub)}
+.cm-park{font-size:11px;color:#2E7D63}
+.cm-road{font-size:10.5px;font-weight:500;letter-spacing:.1em;color:var(--sub)}
+.co-map-chip{position:absolute;left:14px;top:14px;margin:0;display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 10px;border-radius:999px;background:#fff;box-shadow:0 6px 20px rgba(0,114,184,.14);font-size:12px;font-weight:700;color:var(--navy)}
+.co-map-chip img{display:block;width:44px;height:auto}
+.cm-n{position:absolute;right:14px;bottom:12px;display:flex;flex-direction:column;align-items:center;width:28px;padding:5px 0 6px;border-radius:999px;background:rgba(255,255,255,.92);font-family:Poppins,sans-serif;font-size:10px;font-weight:600;line-height:1;color:var(--navy)}
+.cm-n svg{display:block;width:15px;height:15px;margin-top:2px}.cm-n b{font-weight:600}
+@media (prefers-reduced-motion: reduce){.cm-pulse{animation:none;opacity:0}}
+.co-map figcaption{padding:22px 24px 24px;border-top:1px solid var(--line)}
+.co-map-en{margin:0;font-family:Poppins,sans-serif;font-weight:600;font-size:12px;letter-spacing:3px;color:#0070B8}
+.co-map-addr{margin:6px 0 0;font-size:15px;font-weight:700;line-height:1.7;color:var(--navy)}
+.co-map-btn{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:10px 20px;border-radius:999px;border:1.5px solid var(--navy);font-size:14px;font-weight:700;color:var(--navy);text-decoration:none;transition:background .2s,color .2s}
+.co-map-btn:hover{background:var(--navy);color:#fff}
+@media (max-width:960px){.co-grid{grid-template-columns:1fr}.co-map-art{max-height:none}}
+@media (max-width:860px){.co-grid dl.co{grid-template-columns:1fr}.co-grid dl.co dt{white-space:normal}}
 </style>
-<link rel="preload" href="/assets/fonts/jetbrains-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/header.css">
-<link rel="stylesheet" href="/assets/svc-card.css">
-<link rel="stylesheet" href="/assets/philosophy.css">
 </head>
 <body>
 <div class="fv">
@@ -120,7 +149,7 @@ body{background:#F4F6F8}
         <ul class="hd-list">
           <li class="hd-sv"><button class="hd-top hd-sv-btn" type="button" aria-expanded="false" aria-controls="hd-sv-list"><span lang="en">SERVICE</span><span class="sr">（事業）</span><span class="hd-arw" aria-hidden="true"></span></button>
             <ul class="hd-drop" id="hd-sv-list"><li><a href="/hashtag/">ハッシュタグ（新卒・20代の就職・転職支援）</a></li><li><a href="/corp.html">企業の方へ（人材紹介・採用コンサルティング）</a></li></ul></li>
-          <li><a class="hd-top" href="/company.html" aria-current="page"><span lang="en">ABOUT US</span><span class="sr">（会社概要）</span></a></li><li><a class="hd-top" href="/recruit.html"><span lang="en">RECRUIT</span><span class="sr">（採用情報）</span></a></li>
+          <li><a class="hd-top" href="/company.html" aria-current="page"><span lang="en">COMPANY</span><span class="sr">（会社概要）</span></a></li><li><a class="hd-top" href="/recruit.html"><span lang="en">RECRUIT</span><span class="sr">（採用情報）</span></a></li>
         </ul>
         <a class="hd-cta" href="/contact.html">お問い合わせ</a>
       </nav>
@@ -131,48 +160,68 @@ body{background:#F4F6F8}
 </div>
 <main>
 <h1 class="sr">会社概要</h1>
-<section id="purpose" style="padding-top:clamp(120px,12vw,160px)">
-  <div class="wrap">
-    <div class="sec-head"><p class="en-big" aria-hidden="true">PURPOSE</p><h2>パーパス</h2></div>
-    <!-- パーパスの文は assets/philosophy.js（全サイトで 1 か所）。前の長い説明の文は 2026-11 に消した -->
-    <div class="philo-lg">
-      <p class="philo-h" data-philo="purpose" data-philo-hash>人生に、<span class="g-hash">#</span>を。</p>
-      <p class="philo-tags" data-philo="purpose-tags"><span class="tag">#家族と過ごす夕方</span><span class="tag">#仲間と笑う月曜日</span><span class="tag">#旅するように働く</span></p>
-      <p class="philo-t" data-philo="purpose-text">人生に#があると、働くことは物語になる。</p>
-    </div>
-  </div>
-</section>
-<section id="service" class="alt">
-  <div class="wrap">
-    <div class="sec-head"><p class="en-big" aria-hidden="true">SERVICE</p><h2>事業内容</h2></div>
-    <!-- 事業は「ハッシュタグ」1 つ（求職者向け・企業向けの両方を持つ）。大きなカード 1 枚に、入口を 2 つ -->
-    <div class="co-svc card">
-      <div class="co-svc-head">
-        <span class="co-svc-logo" role="img" aria-label="hashtag"><svg class="hash" viewBox="0 0 40 40" width="22" height="22" aria-hidden="true"><g stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none"><line x1="17" y1="6" x2="13" y2="34"/><line x1="28" y1="6" x2="24" y2="34"/><line x1="8" y1="15" x2="34" y2="15"/><line x1="6" y1="25" x2="32" y2="25"/></g></svg><span class="name">hashtag</span><span class="caret" aria-hidden="true"></span></span>
-        <div>
-          <h3>ハッシュタグ<span>新卒・20代の就職・転職支援／人材紹介・採用コンサルティング</span></h3>
-          <p>求職者の「叶えたい未来」と、企業の採用をつなぐサービスです。新卒・第二新卒・既卒・フリーターの方にはキャリア設計から始める就職・転職支援を、企業には人材紹介・採用コンサルティングを行います。</p>
-        </div>
-      </div>
-      <div class="co-svc-doors">
-        <a href="/hashtag/"><span class="co-biz-label" lang="en">FOR JOB SEEKERS</span><strong>求職者の方</strong><span>新卒・20代の就職・転職支援</span><span class="co-door-arw" aria-hidden="true">→</span></a>
-        <a href="/corp.html"><span class="co-biz-label" lang="en">FOR BUSINESS</span><strong>企業の方</strong><span>人材紹介・採用コンサルティング</span><span class="co-door-arw" aria-hidden="true">→</span></a>
-      </div>
-    </div>
-  </div>
-</section>
-<section id="company">
+<section id="company" class="co-sec">
   <div class="wrap">
     <div class="sec-head"><p class="en-big" aria-hidden="true">COMPANY</p><h2>会社概要</h2></div>
-    <dl class="co">
-      <dt>企業名</dt><dd>株式会社ビア</dd>
-      <dt>代表者名</dt><dd>大塚 一樹</dd>
-      <dt>設立</dt><dd>2021年8月10日</dd>
-      <dt>資本金</dt><dd>5,000,000円</dd>
-      <dt>所在地［本社］</dt><dd>〒160-0023 東京都新宿区西新宿3-9-7 フロンティア新宿タワーオフィス3F</dd>
-      <dt>有料職業紹介 許可番号</dt><dd>13-ユ-315626</dd>
-      <dt>メールアドレス</dt><dd>info@bia-career.com</dd>
-    </dl>
+    <!-- 2026-12-13：パーパス・事業内容は消して、会社概要だけに（会社のトップとほぼ同じになるため）。さみしくならないよう、右に所在地の地図（略図）を置く -->
+    <div class="co-grid">
+      <dl class="co">
+        <dt>企業名</dt><dd>株式会社ビア</dd>
+        <dt>代表者名</dt><dd>大塚 一樹</dd>
+        <dt>設立</dt><dd>2021年8月10日</dd>
+        <dt>資本金</dt><dd>5,000,000円</dd>
+        <dt>所在地［本社］</dt><dd>〒160-0023 東京都新宿区西新宿3-9-7 フロンティア新宿タワーオフィス3F</dd>
+        <dt>有料職業紹介 許可番号</dt><dd>13-ユ-315626</dd>
+        <dt>メールアドレス</dt><dd>info@bia-career.com</dd>
+      </dl>
+      <!-- 地図は略図（2026-12-13 廣瀬さんがくれた Google マップの画面をなぞった。大きな道・駅・公園だけ。細かい道は省いた）。正しい場所は「Google マップで見る」（共有のリンク） -->
+      <figure class="co-map">
+        <div class="co-map-art">
+          <svg viewBox="0 0 480 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="cmBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E5F9F8"/><stop offset=".55" stop-color="#E2F0FB"/><stop offset="1" stop-color="#E8EBFD"/></linearGradient>
+              <linearGradient id="cmPin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FE3DC"/><stop offset=".5" stop-color="#6FB6EA"/><stop offset="1" stop-color="#5A6FE8"/></linearGradient>
+              <pattern id="cmDot" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#1D262E" opacity=".08"/></pattern>
+            </defs>
+            <rect width="480" height="360" fill="url(#cmBg)"/>
+            <rect width="480" height="360" fill="url(#cmDot)"/>
+            <rect class="cm-green" x="122" y="24" width="52" height="134" rx="12"/>
+            <g class="cm-rail"><path d="M414 0 L450 0 L474 360 L446 360Z"/><path class="cm-rail-c" d="M432 0 L460 360"/></g>
+            <g class="cm-roads cm-sub"><path d="M178 -10 L200 226"/><path d="M267 -21 L307 152"/></g>
+            <g class="cm-roads cm-mid"><path d="M94 -8 L106 20 L113 45 L117 96 L118 160 L174 252"/></g>
+            <g class="cm-roads cm-main"><path d="M-4 154 L27 192 L72 254 L103 302 L110 336 L112 370"/><path d="M176 247 L184 266 L199 302 L230 353 L240 372"/><path d="M490 78 L404 96 C 360 112, 300 150, 254 182 L178 244 L106 302 L40 354 L-10 394"/></g>
+            <rect class="cm-bld" x="73" y="287" width="12" height="12" rx="3"/>
+            <g class="cm-st"><circle cx="398" cy="41" r="6"/><circle cx="219" cy="39" r="5"/><circle cx="386" cy="265" r="5"/><circle cx="48" cy="350" r="5"/></g>
+            <!-- 会社＝十二社通りと甲州街道の角（北西）。ピン（BIA のマーク）の先を角に置く。ピンの形は変えない（廣瀬さん） -->
+            <g class="cm-pin" transform="translate(158 248)">
+              <circle class="cm-pulse" r="18"/>
+              <ellipse cx="0" cy="2" rx="13" ry="4.5" fill="#1D262E" opacity=".14"/>
+              <path d="M0 0 C -6 -10, -26 -22, -26 -42 A 26 26 0 1 1 26 -42 C 26 -22, 6 -10, 0 0Z" fill="url(#cmPin)"/>
+              <circle cx="0" cy="-42" r="18.5" fill="#fff"/>
+              <svg x="-11.5" y="-55" width="23" height="26.6" viewBox="0 0 45 52"><image href="/assets/logo.svg" width="130" height="52"/></svg>
+            </g>
+          </svg>
+          <div class="cm-lbs" aria-hidden="true">
+            <span class="cm-lb cm-l" style="left:82.92%;top:11.39%">新宿駅</span>
+            <span class="cm-lb cm-r" style="left:45.62%;top:10.83%">都庁前駅</span>
+            <span class="cm-lb cm-l" style="left:80.42%;top:73.61%">南新宿駅</span>
+            <span class="cm-lb cm-r cm-up" style="left:10.00%;top:97.22%">初台駅</span>
+            <span class="cm-lb cm-r cm-s" style="left:16.46%;top:81.39%">東京オペラシティ</span>
+            <span class="cm-lb cm-c cm-park" style="left:30.83%;top:25.56%">新宿中央公園</span>
+            <span class="cm-lb cm-v cm-road" style="left:21.25%;top:39.44%">十二社通り</span>
+            <span class="cm-lb cm-c cm-road" style="left:67.08%;top:37.22%;transform:translate(-50%,-50%) rotate(-30deg)">甲州街道</span>
+            <span class="cm-lb cm-c cm-road" style="left:7.08%;top:64.44%;transform:translate(-50%,-50%) rotate(54deg)">山手通り</span>
+          </div>
+          <p class="co-map-chip"><img src="/assets/logo.svg" alt="" width="50" height="20"><span>本社</span></p>
+          <span class="cm-n" aria-hidden="true"><b>N</b><svg viewBox="-16 -16 32 32" width="32" height="32"><path d="M0 -10 L6 6 L0 2 L-6 6Z" fill="#1D262E"/></svg></span>
+        </div>
+        <figcaption>
+          <p class="co-map-en" lang="en">OFFICE</p>
+          <p class="co-map-addr">〒160-0023<br>東京都新宿区西新宿3-9-7<br>フロンティア新宿タワーオフィス3F</p>
+          <a class="co-map-btn" href="https://maps.app.goo.gl/wmXwAbZcLKGsvB9R8" target="_blank" rel="noopener">Google マップで見る<span class="sr">（新しいタブで開きます）</span><span aria-hidden="true">↗</span></a>
+        </figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 </main>
@@ -185,13 +234,12 @@ body{background:#F4F6F8}
     </div>
     <nav class="ft-nav" aria-label="フッター">
       <div class="ft-col"><p class="ft-h" lang="en">SERVICE</p><a href="/hashtag/">ハッシュタグ（新卒・20代の就職・転職支援）</a><a href="/corp.html">企業の方へ（人材紹介・採用コンサルティング）</a></div>
-      <div class="ft-col"><a class="ft-h" href="/company.html"><span lang="en">ABOUT US</span><small>会社概要</small></a><a class="ft-h" href="/recruit.html"><span lang="en">RECRUIT</span><small>採用情報</small></a><a class="ft-h" href="/contact.html"><span lang="en">CONTACT</span><small>お問い合わせ</small></a></div>
+      <div class="ft-col"><a class="ft-h" href="/company.html"><span lang="en">COMPANY</span><small>会社概要</small></a><a class="ft-h" href="/recruit.html"><span lang="en">RECRUIT</span><small>採用情報</small></a><a class="ft-h" href="/contact.html"><span lang="en">CONTACT</span><small>お問い合わせ</small></a></div>
       <div class="ft-col"><a href="/privacy">プライバシーポリシー</a></div>
     </nav>
   </div>
 </footer>
 <script src="/assets/config.js"></script>
 <script src="/assets/site.js"></script>
-<script src="/assets/philosophy.js"></script>
 </body>
 </html>

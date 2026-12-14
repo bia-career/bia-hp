@@ -1,0 +1,43 @@
+/* フォームの見た目（会社のページで共通）。お問い合わせ〔企業の方〕＝C-547・動きは assets/corp-form.js。採用のエントリー＝2026-12-14・動きは assets/entry-form.js */
+.cf2,.cf2 *{box-sizing:border-box}
+.cf2{margin-top:22px;display:grid;gap:18px}
+.cf2[hidden],.cf2-box[hidden],.ct-done[hidden]{display:none}
+.cf2 .row2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cf2 .fld{min-width:0}
+.cf2 label{display:block;font-size:14px;font-weight:700;color:var(--ink)}
+.cf2 .req,.cf2 .opt{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;line-height:1.5;vertical-align:1px}
+.cf2 .req{background:var(--navy);color:#fff}.cf2 .opt{background:var(--line);color:var(--sub)}
+.cf2 input[type=text],.cf2 input[type=email],.cf2 input[type=tel],.cf2 select,.cf2 textarea{display:block;width:100%;box-sizing:border-box;margin-top:8px;font:inherit;font-size:16px;font-weight:400;padding:12px 14px;border:1px solid #CBD7E0;border-radius:12px;background:#fff;color:var(--ink)}
+.cf2 select{appearance:none;-webkit-appearance:none;padding-right:40px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%231D262E' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 16px center}
+.cf2 input:focus-visible,.cf2 select:focus-visible,.cf2 textarea:focus-visible{outline:2px solid var(--caret-on-white);outline-offset:1px;border-color:var(--caret-on-white)}
+.cf2 [aria-invalid="true"]{border-color:#C8323C}
+.cf2 ::placeholder{color:#8A96A0}
+.cf2 textarea{min-height:150px;resize:vertical;line-height:1.7}
+.cf2 .err{margin:6px 0 0;font-size:13px;font-weight:700;color:#C8323C}
+.cf2 .err:empty{display:none}
+.cf2 .agree{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.cf2 .agree input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:var(--navy)}
+.cf2 .send{justify-self:start;min-width:240px;justify-content:center;text-align:center}
+.cf2 .send:disabled{opacity:.6;cursor:wait}
+.cf2 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.cf2-fail{margin:0;padding:14px 16px;border-radius:12px;background:#FCEDEE;color:#8E1F27;font-size:14px;line-height:1.7}
+.cf2-fail a{color:inherit}
+.ct-done{text-align:center;padding:28px 8px 12px;outline:none}
+.ct-done .ok{width:64px;height:64px;margin:0 auto 18px;border-radius:50%;background:var(--navy);display:grid;place-items:center}
+.ct-done .cta-row{justify-content:center!important}
+@media (max-width:767px){.cf2 .row2{grid-template-columns:1fr}.cf2 .send{justify-self:stretch}}
+#ct-company a[href^="mailto:"]{white-space:nowrap}
+.ct-done .text{text-wrap:pretty}
+@media (max-width:767px){.ct-done .text{text-align:left}}
+
+/* 選ぶ欄（丸いボタンの形のラジオ） */
+.cf2 fieldset{margin:0;padding:0;border:0;min-width:0}
+.cf2 legend{padding:0;font-size:14px;font-weight:700;color:var(--ink)}
+.cf2 .pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.cf2 .pills label{position:relative;display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:1.5px solid #CBD7E0;border-radius:999px;background:#fff;font-size:15px;font-weight:700;cursor:pointer}
+.cf2 .pills input{position:absolute;opacity:0;width:1px;height:1px}
+.cf2 .pills label:has(input:checked){background:var(--navy);border-color:var(--navy);color:#fff}
+.cf2 .pills label:has(input:focus-visible){outline:2px solid var(--caret-on-white);outline-offset:2px}
+.cf2 fieldset[aria-invalid="true"] .pills label{border-color:#C8323C}
+.cf2 .hint{margin:6px 0 0;font-size:12.5px;color:var(--muted)}
+#rc-entry-box a[href^="mailto:"]{white-space:nowrap}

@@ -22,9 +22,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
-<link rel="preload" href="/assets/fonts/jetbrains-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/header.css">
 <link rel="stylesheet" href="/assets/bia.css">
+<link rel="stylesheet" href="/assets/form.css">
 </head>
 <body>
 <img class="wave" src="/assets/wave-1200.webp" srcset="/assets/wave-1200.webp 1200w, /assets/wave-2400.webp 2400w" sizes="100vw" alt="" width="2400" height="506" fetchpriority="high">
@@ -38,7 +38,7 @@
         <ul class="hd-list">
           <li class="hd-sv"><button class="hd-top hd-sv-btn" type="button" aria-expanded="false" aria-controls="hd-sv-list"><span lang="en">SERVICE</span><span class="sr">（事業）</span><span class="hd-arw" aria-hidden="true"></span></button>
             <ul class="hd-drop" id="hd-sv-list"><li><a href="/hashtag/">ハッシュタグ（新卒・20代の就職・転職支援）</a></li><li><a href="/corp.html">企業の方へ（人材紹介・採用コンサルティング）</a></li></ul></li>
-          <li><a class="hd-top" href="/company.html"><span lang="en">ABOUT US</span><span class="sr">（会社概要）</span></a></li><li><a class="hd-top" href="/recruit.html"><span lang="en">RECRUIT</span><span class="sr">（採用情報）</span></a></li>
+          <li><a class="hd-top" href="/company.html"><span lang="en">COMPANY</span><span class="sr">（会社概要）</span></a></li><li><a class="hd-top" href="/recruit.html"><span lang="en">RECRUIT</span><span class="sr">（採用情報）</span></a></li>
         </ul>
         <a class="hd-cta" href="/contact.html" aria-current="page">お問い合わせ</a>
       </nav>
@@ -68,10 +68,37 @@
     </div>
 
     <div class="ct-panel card line" id="ct-company">
+      <div class="cf2-box">
       <h2 style="margin:0;font-size:20px;font-weight:900">企業の方</h2>
-      <p class="text" style="margin:10px 0 0">人材紹介・採用コンサルティングのご相談は、フォームからお送りください。</p>
-      <div class="cta-row"><a class="btn btn-main" href="https://docs.google.com/forms/d/e/1FAIpQLSdxHrxVS_SncdiXlNGNjn_Nxk2ewwiHd40cv8X9rzTHxWgQIA/viewform" data-corp-contact target="_blank" rel="noopener">フォームで相談する<span class="sr">（Google フォームが新しいタブで開きます）</span></a><a class="btn btn-sub" href="/corp.html">企業の方へ（サービス）</a></div>
-      <p class="note" style="margin:14px 0 0">メールでも受け付けています：<a href="mailto:info@bia-career.com">info@bia-career.com</a></p>
+      <p class="text" style="margin:10px 0 0">人材紹介・採用コンサルティングのご相談は、こちらのフォームからお送りください。</p>
+      <p class="cf2-nojs text" style="margin:10px 0 0">フォームを使うには JavaScript を有効にしてください。メールでも受け付けています。</p>
+      <form class="cf2" id="corp-form" novalidate hidden>
+        <div class="row2">
+          <div class="fld"><label for="cf-company">会社名<span class="req">必須</span></label><input id="cf-company" name="company" type="text" autocomplete="organization" maxlength="100" placeholder="例：株式会社サンプル" required aria-describedby="cf-company-e"><p class="err" id="cf-company-e"></p></div>
+          <div class="fld"><label for="cf-dept">部署・役職<span class="opt">任意</span></label><input id="cf-dept" name="dept" type="text" autocomplete="organization-title" maxlength="100" placeholder="例：人事部 採用担当"></div>
+        </div>
+        <div class="row2">
+          <div class="fld"><label for="cf-name">ご担当者名<span class="req">必須</span></label><input id="cf-name" name="name" type="text" autocomplete="name" maxlength="60" placeholder="例：山田 太郎" required aria-describedby="cf-name-e"><p class="err" id="cf-name-e"></p></div>
+          <div class="fld"><label for="cf-email">メールアドレス<span class="req">必須</span></label><input id="cf-email" name="email" type="email" autocomplete="email" maxlength="254" inputmode="email" placeholder="例：yamada@example.co.jp" required aria-describedby="cf-email-e"><p class="err" id="cf-email-e"></p></div>
+        </div>
+        <div class="row2">
+          <div class="fld"><label for="cf-tel">電話番号<span class="req">必須</span></label><input id="cf-tel" name="tel" type="tel" autocomplete="tel" maxlength="20" inputmode="tel" placeholder="例：03-1234-5678" required aria-describedby="cf-tel-e"><p class="err" id="cf-tel-e"></p></div>
+          <div class="fld"><label for="cf-kind">ご相談の種類<span class="req">必須</span></label><select id="cf-kind" name="kind" required aria-describedby="cf-kind-e"><option value="">選んでください</option><option value="introduction">人材紹介を依頼したい</option><option value="consulting">採用の進め方を相談したい</option><option value="other">そのほか（取材・協業など）</option></select><p class="err" id="cf-kind-e"></p></div>
+        </div>
+        <div class="fld"><label for="cf-message">ご相談の内容<span class="req">必須</span></label><textarea id="cf-message" name="message" maxlength="3000" placeholder="採用したい職種・人数・時期、いまのお困りごとなどをご自由にお書きください。" required aria-describedby="cf-message-e"></textarea><p class="err" id="cf-message-e"></p></div>
+        <div class="hp" aria-hidden="true"><label for="cf-website">ウェブサイト（入力しないでください）</label><input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+        <div class="fld"><label class="agree"><input id="cf-agree" name="agree" type="checkbox" required aria-describedby="cf-agree-e"><span><a href="/privacy.html" target="_blank" rel="noopener">プライバシーポリシー<span class="sr">（新しいタブで開きます）</span></a>に同意する</span></label><p class="err" id="cf-agree-e"></p></div>
+        <button class="btn btn-main send" type="submit">送る</button>
+        <p class="cf2-fail" id="cf-fail" role="alert" hidden>送れませんでした。時間をおいてもう一度お試しいただくか、メール（<a href="mailto:info@bia-career.com">info@bia-career.com</a>）または <a href="https://docs.google.com/forms/d/e/1FAIpQLSdxHrxVS_SncdiXlNGNjn_Nxk2ewwiHd40cv8X9rzTHxWgQIA/viewform" data-corp-contact target="_blank" rel="noopener">Google フォーム<span class="sr">（新しいタブで開きます）</span></a>でお送りください。</p>
+      </form>
+      <p class="note" style="margin:18px 0 0">メールでも受け付けています：<a href="mailto:info@bia-career.com">info@bia-career.com</a></p>
+      </div>
+      <div class="ct-done" id="corp-done" role="status" tabindex="-1" hidden>
+        <div class="ok" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M5 12.5l4.2 4.2L19 7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h2 style="margin:0;font-size:24px;font-weight:900;word-break:keep-all">お問い合わせを<wbr>受け付けました</h2>
+        <p class="text" style="margin:14px auto 0;max-width:34em">ありがとうございます。ご入力のメールアドレスに、受け付けのメールをお送りしました。内容を確かめて、担当からご連絡します。メールが届かないときは、<a href="mailto:info@bia-career.com">info@bia-career.com</a> までお知らせください。</p>
+        <div class="cta-row"><a class="btn btn-sub" href="/corp.html">企業の方へ（サービス）</a><a class="btn btn-sub" href="/">会社のトップへ</a></div>
+      </div>
     </div>
   </div>
 </section>
@@ -86,7 +113,7 @@
     </div>
     <nav class="ft-nav" aria-label="フッター">
       <div class="ft-col"><p class="ft-h" lang="en">SERVICE</p><a href="/hashtag/">ハッシュタグ（新卒・20代の就職・転職支援）</a><a href="/corp.html">企業の方へ（人材紹介・採用コンサルティング）</a></div>
-      <div class="ft-col"><a class="ft-h" href="/company.html"><span lang="en">ABOUT US</span><small>会社概要</small></a><a class="ft-h" href="/recruit.html"><span lang="en">RECRUIT</span><small>採用情報</small></a><a class="ft-h" href="/contact.html"><span lang="en">CONTACT</span><small>お問い合わせ</small></a></div>
+      <div class="ft-col"><a class="ft-h" href="/company.html"><span lang="en">COMPANY</span><small>会社概要</small></a><a class="ft-h" href="/recruit.html"><span lang="en">RECRUIT</span><small>採用情報</small></a><a class="ft-h" href="/contact.html"><span lang="en">CONTACT</span><small>お問い合わせ</small></a></div>
       <div class="ft-col"><a href="/privacy">プライバシーポリシー</a></div>
     </nav>
   </div>
@@ -94,6 +121,7 @@
 
 <script src="/assets/config.js"></script>
 <script src="/assets/site.js"></script>
+<script src="/assets/corp-form.js"></script>
 <script>
 // 「求職者の方」「企業の方」を選ぶと、その案内だけを出す（JS が動かないときは両方とも出たまま）。#seeker・#company で選んだ状態で開ける
 (function () {

@@ -22,7 +22,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
-<link rel="preload" href="/assets/fonts/jetbrains-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/header.css">
 <link rel="stylesheet" href="/assets/bia.css">
 <link rel="stylesheet" href="/assets/svc-card.css">
@@ -46,7 +45,7 @@
         <ul class="hd-list">
           <li class="hd-sv"><button class="hd-top hd-sv-btn" type="button" aria-expanded="false" aria-controls="hd-sv-list"><span lang="en">SERVICE</span><span class="sr">（事業）</span><span class="hd-arw" aria-hidden="true"></span></button>
             <ul class="hd-drop" id="hd-sv-list"><li><a href="/hashtag/">ハッシュタグ（新卒・20代の就職・転職支援）</a></li><li><a href="/corp.html">企業の方へ（人材紹介・採用コンサルティング）</a></li></ul></li>
-          <li><a class="hd-top" href="/company.html"><span lang="en">ABOUT US</span><span class="sr">（会社概要）</span></a></li><li><a class="hd-top" href="/recruit.html"><span lang="en">RECRUIT</span><span class="sr">（採用情報）</span></a></li>
+          <li><a class="hd-top" href="/company.html"><span lang="en">COMPANY</span><span class="sr">（会社概要）</span></a></li><li><a class="hd-top" href="/recruit.html"><span lang="en">RECRUIT</span><span class="sr">（採用情報）</span></a></li>
         </ul>
         <a class="hd-cta" href="/contact.html">お問い合わせ</a>
       </nav>
@@ -57,7 +56,7 @@
   <div class="fv-copy">
     <!-- 一番上はパーパス（文は assets/philosophy.js）。オープニングはこの見出しに入れ替わる -->
     <p class="co-en" lang="en">PURPOSE</p>
-    <h1 class="co-purpose" data-philo="purpose" data-philo-hash>人生に、<span class="g-hash">#</span>を。</h1>
+    <h1 class="co-purpose" data-philo="purpose" data-philo-hash>人生に、<span class="hash-r"><span class="g-hash">#</span><span class="hash-ruby" aria-hidden="true">ハッシュタグ</span></span>を。</h1>
     <p class="philo-tags co-purpose-tags" data-philo="purpose-tags"><span class="tag">#家族と過ごす夕方</span><span class="tag">#仲間と笑う月曜日</span><span class="tag">#旅するように働く</span></p>
     <p class="co-purpose-text" data-philo="purpose-text">人生に#があると、働くことは物語になる。</p>
   </div>
@@ -68,19 +67,19 @@
     <div class="sec-head"><p class="en-big" aria-hidden="true">PHILOSOPHY</p><h2>私たちの考え方</h2></div>
     <!-- 文は assets/philosophy.js の 1 か所で直す（会社概要・採用ページにも同じ文が出る）。並びはパーパス → ビジョン → ミッション -->
     <dl class="co-philo">
-      <div class="card"><dt><span class="en" lang="en">PURPOSE</span>パーパス</dt><dd><p class="philo-h" data-philo="purpose" data-philo-hash>人生に、<span class="g-hash">#</span>を。</p><p class="philo-tags" data-philo="purpose-tags"><span class="tag">#家族と過ごす夕方</span><span class="tag">#仲間と笑う月曜日</span><span class="tag">#旅するように働く</span></p><p class="philo-t" data-philo="purpose-text">人生に#があると、働くことは物語になる。</p></dd></div>
+      <div class="card"><dt><span class="en" lang="en">PURPOSE</span>パーパス</dt><dd><p class="philo-h" data-philo="purpose" data-philo-hash>人生に、<span class="hash-r"><span class="g-hash">#</span><span class="hash-ruby" aria-hidden="true">ハッシュタグ</span></span>を。</p><p class="philo-tags" data-philo="purpose-tags"><span class="tag">#家族と過ごす夕方</span><span class="tag">#仲間と笑う月曜日</span><span class="tag">#旅するように働く</span></p><p class="philo-t" data-philo="purpose-text">人生に#があると、働くことは物語になる。</p></dd></div>
       <div class="card"><dt><span class="en" lang="en">VISION</span>ビジョン</dt><dd><p class="philo-h" lang="en" data-philo="vision">Open market, open you.</p><p class="philo-t" data-philo="vision-text">知らないから、選べなかった。見えないから、あきらめていた。<br>市場がひらけば、あなたはもっと遠くへ行ける。</p></dd></div>
       <div class="card"><dt><span class="en" lang="en">MISSION</span>ミッション</dt><dd><p class="philo-h" data-philo="mission">地図は渡す。背中も押す。旅は、あなたが選ぶ。</p><p class="philo-t" data-philo="mission-text">求人の裏側も、自分の市場価値も、全部伝える。そのうえで決めるのは、いつもあなた。</p></dd></div>
     </dl>
   </div>
 </section>
-<section id="business">
+<section id="service">
   <div class="wrap">
-    <div class="sec-head"><p class="en-big" aria-hidden="true">BUSINESS</p><h2>事業紹介</h2></div>
+    <div class="sec-head"><p class="en-big" aria-hidden="true">SERVICE</p><h2>事業内容</h2></div>
     <!-- 事業は「ハッシュタグ」1 つ（求職者向け・企業向けの両方を持つ）。大きなカード 1 枚に、入口を 2 つ -->
     <div class="co-svc card">
       <div class="co-svc-head">
-        <span class="co-svc-logo" role="img" aria-label="hashtag"><svg class="hash" viewBox="0 0 40 40" width="22" height="22" aria-hidden="true"><g stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none"><line x1="17" y1="6" x2="13" y2="34"/><line x1="28" y1="6" x2="24" y2="34"/><line x1="8" y1="15" x2="34" y2="15"/><line x1="6" y1="25" x2="32" y2="25"/></g></svg><span class="name">hashtag</span><span class="caret" aria-hidden="true"></span></span>
+        <span class="co-svc-logo" role="img" aria-label="hashtag（ハッシュタグ）"><span class="htc-stk" aria-hidden="true"><img src="/assets/hashtag-mark.svg" alt="" width="27" height="25"><span class="htc-cur"></span></span><span class="htc-word" aria-hidden="true"><span class="htc-en">hashtag</span><span class="htc-ja">ハッシュタグ</span></span></span>
         <div>
           <h3>ハッシュタグ<span>新卒・20代の就職・転職支援／人材紹介・採用コンサルティング</span></h3>
           <p>求職者の「叶えたい未来」と、企業の採用をつなぐサービスです。新卒・第二新卒・既卒・フリーターの方にはキャリア設計から始める就職・転職支援を、企業には人材紹介・採用コンサルティングを行います。</p>
@@ -113,7 +112,7 @@
     </div>
     <nav class="ft-nav" aria-label="フッター">
       <div class="ft-col"><p class="ft-h" lang="en">SERVICE</p><a href="/hashtag/">ハッシュタグ（新卒・20代の就職・転職支援）</a><a href="/corp.html">企業の方へ（人材紹介・採用コンサルティング）</a></div>
-      <div class="ft-col"><a class="ft-h" href="/company.html"><span lang="en">ABOUT US</span><small>会社概要</small></a><a class="ft-h" href="/recruit.html"><span lang="en">RECRUIT</span><small>採用情報</small></a><a class="ft-h" href="/contact.html"><span lang="en">CONTACT</span><small>お問い合わせ</small></a></div>
+      <div class="ft-col"><a class="ft-h" href="/company.html"><span lang="en">COMPANY</span><small>会社概要</small></a><a class="ft-h" href="/recruit.html"><span lang="en">RECRUIT</span><small>採用情報</small></a><a class="ft-h" href="/contact.html"><span lang="en">CONTACT</span><small>お問い合わせ</small></a></div>
       <div class="ft-col"><a href="/privacy">プライバシーポリシー</a></div>
     </nav>
   </div>
