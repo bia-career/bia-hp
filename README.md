@@ -17,7 +17,6 @@ Caddie（社内の CRM）とは別のリポジトリ・別の Netlify サイト�
 | 求人一覧・求人ごと（見本） | `hashtag/jobs.html`・`hashtag/job.html?id=…` |
 | よくある質問 | `hashtag/faq.html` |
 | 面談の予約（準備中） | `hashtag/booking.html` |
-| コラム（準備中） | `hashtag/column.html` |
 
 古い URL（`/about.html`・`/hashtag/about.html`（ハッシュタグとは → `/hashtag/#about`）・`/jobs.html`・`/job.html`・`/faq.html`・`/booking.html`・`/column.html` と拡張子なし）は `netlify.toml` で `/hashtag/…` に 301 転送（クエリはそのまま）
 

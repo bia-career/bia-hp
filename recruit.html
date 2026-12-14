@@ -161,20 +161,12 @@
 <!-- ===== ENTRY（2026-12-14：Google フォームをやめ、ページの中のフォームに。送り先は Piqon〔assets/config.js の RECRUIT_ENTRY_POST_URL〕。動きは assets/entry-form.js） ===== -->
 <section id="entry" data-toc="entry">
   <div class="sec-head"><p class="en-big" aria-hidden="true">ENTRY</p><h2>エントリー</h2></div>
-  <p class="text">カジュアルな面談も可能です。お気軽にお問い合わせください。</p>
-  <div class="rc-entry" role="group" aria-label="応募の区分">
-    <button class="btn btn-main" type="button" data-entry-type="new" aria-pressed="false" aria-controls="rc-entry-box">新卒の方</button>
-    <button class="btn btn-main" type="button" data-entry-type="career" aria-pressed="false" aria-controls="rc-entry-box">中途の方</button>
-  </div>
   <div class="card line rc-entry-card" id="rc-entry-box">
     <p class="cf2-nojs text" style="margin:0">フォームを使うには JavaScript を有効にしてください。メール（<a href="mailto:info@bia-career.com">info@bia-career.com</a>）でも受け付けています。</p>
     <form class="cf2" id="entry-form" novalidate hidden>
       <fieldset id="ef-type" aria-describedby="ef-type-e"><legend>応募の区分<span class="req">必須</span></legend>
         <div class="pills"><label><input type="radio" name="type" value="new">新卒</label><label><input type="radio" name="type" value="career">中途</label></div>
         <p class="err" id="ef-type-e"></p></fieldset>
-      <fieldset id="ef-wish" aria-describedby="ef-wish-e"><legend>ご希望<span class="req">必須</span></legend>
-        <div class="pills"><label><input type="radio" name="wish" value="entry">選考に進みたい</label><label><input type="radio" name="wish" value="casual">まずはカジュアル面談</label></div>
-        <p class="err" id="ef-wish-e"></p></fieldset>
       <div class="fld"><label for="ef-job">希望の職種<span class="req">必須</span></label><select id="ef-job" name="job" required aria-describedby="ef-job-e"><option value="">選んでください</option></select><p class="err" id="ef-job-e"></p></div>
       <div class="row2">
         <div class="fld"><label for="ef-name">お名前<span class="req">必須</span></label><input id="ef-name" name="name" type="text" autocomplete="name" maxlength="60" placeholder="例：山田 太郎" required aria-describedby="ef-name-e"><p class="err" id="ef-name-e"></p></div>
