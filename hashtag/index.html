@@ -236,8 +236,8 @@
 // ハッシュタグの例を 1 文字ずつ打って消す。下の例を押すと、そのハッシュタグを打ち込み、5 秒たったら自動に戻る
 (function(){
   // 例のハッシュタグ 8 つ（2026-12-13 廣瀬さんの決定・C-538）。直すのはここ 1 か所だけ：上の打ち込み・下の札・「ハッシュタグとは」の札（ABOUT_PICK の番号）がここから作られる
-  var words=['20代で年収1000万','家族と過ごす夕方','仲間と笑う月曜日','旅するように働く','30歳で独立','世界を相手に働く','地元に恩返し','推しに全力で使える給料'], i=0, n=0, del=false, hold=0;
-  var ABOUT_PICK=[4,5,6];
+  var words=['20代で年収1000万','家族と過ごす夕方','30歳で独立','旅するように働く','仲間と笑う月曜日','世界を相手に働く','地元に恩返し','推しに全力で使える給料'], i=0, n=0, del=false, hold=0;
+  var ABOUT_PICK=[2,5,6]; // 2026-12-14：「#30歳で独立」と「#仲間と笑う月曜日」の色を入れ替えた（並びで色が決まるので words の順を入れ替えた）。ここは前と同じ 3 つ
   function escW(t){ return String(t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
   document.querySelector('.pick-box').innerHTML=words.map(function(w){ return '<button type="button" class="tag tag-pick" aria-pressed="false" data-word="'+escW(w)+'">#'+escW(w)+'</button>'; }).join('');
   var at=document.getElementById('about-tags'); if (at) at.innerHTML=ABOUT_PICK.map(function(k){ return '<span class="tag">#'+escW(words[k])+'</span>'; }).join('');
