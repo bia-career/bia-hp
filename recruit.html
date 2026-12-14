@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/header.css">
 <link rel="stylesheet" href="/assets/recruit.css">
+<link rel="stylesheet" href="/assets/form.css">
 <link rel="stylesheet" href="/assets/svc-card.css">
 </head>
 <body>
@@ -42,7 +43,7 @@
             <ul class="hd-drop" id="hd-sv-list"><li><a href="/hashtag/">ハッシュタグ（新卒・20代の就職・転職支援）</a></li><li><a href="/corp.html">企業の方へ（人材紹介・採用コンサルティング）</a></li></ul></li>
           <li><a class="hd-top" href="/company.html"><span lang="en">COMPANY</span><span class="sr">（会社概要）</span></a></li><li><a class="hd-top" href="/recruit.html" aria-current="page"><span lang="en">RECRUIT</span><span class="sr">（採用情報）</span></a></li>
         </ul>
-        <a class="hd-cta" href="https://forms.gle/y8prBTsdwqu2tVwK9" data-entry="new" target="_blank" rel="noopener">エントリー<span class="sr">（応募フォームが新しいタブで開きます）</span></a>
+        <a class="hd-cta" href="#entry" data-entry-go>エントリー</a>
       </nav>
       <button class="hd-menu" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="gnav"><span></span></button>
     </div>
@@ -157,13 +158,48 @@
   </div>
 </section>
 
-<!-- ===== ENTRY（行き先は assets/config.js の RECRUIT_ENTRY_URL） ===== -->
+<!-- ===== ENTRY（2026-12-14：Google フォームをやめ、ページの中のフォームに。送り先は Piqon〔assets/config.js の RECRUIT_ENTRY_POST_URL〕。動きは assets/entry-form.js） ===== -->
 <section id="entry" data-toc="entry">
   <div class="sec-head"><p class="en-big" aria-hidden="true">ENTRY</p><h2>エントリー</h2></div>
   <p class="text">カジュアルな面談も可能です。お気軽にお問い合わせください。</p>
-  <div class="rc-entry">
-    <a class="btn btn-main" href="https://forms.gle/y8prBTsdwqu2tVwK9" data-entry="new" target="_blank" rel="noopener">新卒の方<span class="sr">（応募フォームが新しいタブで開きます）</span></a>
-    <a class="btn btn-main" href="https://forms.gle/y8prBTsdwqu2tVwK9" data-entry="career" target="_blank" rel="noopener">中途の方<span class="sr">（応募フォームが新しいタブで開きます）</span></a>
+  <div class="rc-entry" role="group" aria-label="応募の区分">
+    <button class="btn btn-main" type="button" data-entry-type="new" aria-pressed="false" aria-controls="rc-entry-box">新卒の方</button>
+    <button class="btn btn-main" type="button" data-entry-type="career" aria-pressed="false" aria-controls="rc-entry-box">中途の方</button>
+  </div>
+  <div class="card line rc-entry-card" id="rc-entry-box">
+    <p class="cf2-nojs text" style="margin:0">フォームを使うには JavaScript を有効にしてください。メール（<a href="mailto:info@bia-career.com">info@bia-career.com</a>）でも受け付けています。</p>
+    <form class="cf2" id="entry-form" novalidate hidden>
+      <fieldset id="ef-type" aria-describedby="ef-type-e"><legend>応募の区分<span class="req">必須</span></legend>
+        <div class="pills"><label><input type="radio" name="type" value="new">新卒</label><label><input type="radio" name="type" value="career">中途</label></div>
+        <p class="err" id="ef-type-e"></p></fieldset>
+      <fieldset id="ef-wish" aria-describedby="ef-wish-e"><legend>ご希望<span class="req">必須</span></legend>
+        <div class="pills"><label><input type="radio" name="wish" value="entry">選考に進みたい</label><label><input type="radio" name="wish" value="casual">まずはカジュアル面談</label></div>
+        <p class="err" id="ef-wish-e"></p></fieldset>
+      <div class="fld"><label for="ef-job">希望の職種<span class="req">必須</span></label><select id="ef-job" name="job" required aria-describedby="ef-job-e"><option value="">選んでください</option></select><p class="err" id="ef-job-e"></p></div>
+      <div class="row2">
+        <div class="fld"><label for="ef-name">お名前<span class="req">必須</span></label><input id="ef-name" name="name" type="text" autocomplete="name" maxlength="60" placeholder="例：山田 太郎" required aria-describedby="ef-name-e"><p class="err" id="ef-name-e"></p></div>
+        <div class="fld"><label for="ef-kana">ふりがな<span class="req">必須</span></label><input id="ef-kana" name="kana" type="text" maxlength="60" placeholder="例：やまだ たろう" required aria-describedby="ef-kana-e"><p class="err" id="ef-kana-e"></p></div>
+      </div>
+      <div class="row2">
+        <div class="fld"><label for="ef-email">メールアドレス<span class="req">必須</span></label><input id="ef-email" name="email" type="email" autocomplete="email" maxlength="254" inputmode="email" placeholder="例：yamada@example.com" required aria-describedby="ef-email-e"><p class="err" id="ef-email-e"></p></div>
+        <div class="fld"><label for="ef-tel">電話番号<span class="req">必須</span></label><input id="ef-tel" name="tel" type="tel" autocomplete="tel" maxlength="20" inputmode="tel" placeholder="例：090-1234-5678" required aria-describedby="ef-tel-e"><p class="err" id="ef-tel-e"></p></div>
+      </div>
+      <div class="row2" data-for="new">
+        <div class="fld"><label for="ef-school">学校名・学部・学科<span class="req">必須</span></label><input id="ef-school" name="school" type="text" maxlength="100" placeholder="例：〇〇大学 経済学部 経済学科" aria-describedby="ef-school-e"><p class="err" id="ef-school-e"></p></div>
+        <div class="fld"><label for="ef-grad">卒業（予定）年月<span class="req">必須</span></label><input id="ef-grad" name="grad" type="text" maxlength="20" placeholder="例：2028年3月" aria-describedby="ef-grad-e"><p class="err" id="ef-grad-e"></p></div>
+      </div>
+      <div class="fld" data-for="career"><label for="ef-work">いま（直近）のお仕事<span class="opt">任意</span></label><input id="ef-work" name="work" type="text" maxlength="100" placeholder="例：〇〇株式会社 法人営業（3年）"></div>
+      <div class="fld"><label for="ef-message">志望の動機・聞いてみたいこと<span class="opt">任意</span></label><textarea id="ef-message" name="message" maxlength="3000" placeholder="気になっていること、聞いてみたいことなど、ご自由にお書きください。"></textarea></div>
+      <div class="hp" aria-hidden="true"><label for="ef-website">ウェブサイト（入力しないでください）</label><input id="ef-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+      <div class="fld"><label class="agree"><input id="ef-agree" name="agree" type="checkbox" required aria-describedby="ef-agree-e"><span><a href="/privacy.html" target="_blank" rel="noopener">プライバシーポリシー<span class="sr">（新しいタブで開きます）</span></a>に同意する</span></label><p class="err" id="ef-agree-e"></p></div>
+      <button class="btn btn-main send" type="submit">エントリーする</button>
+      <p class="cf2-fail" id="ef-fail" role="alert" hidden>送れませんでした。時間をおいてもう一度お試しいただくか、メール（<a href="mailto:info@bia-career.com">info@bia-career.com</a>）または <a href="https://forms.gle/y8prBTsdwqu2tVwK9" data-entry-fallback target="_blank" rel="noopener">Google フォーム<span class="sr">（新しいタブで開きます）</span></a>でお送りください。</p>
+    </form>
+    <div class="ct-done" id="entry-done" role="status" tabindex="-1" hidden>
+      <div class="ok" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M5 12.5l4.2 4.2L19 7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h3 style="margin:0;font-size:24px;font-weight:900;word-break:keep-all">エントリーを<wbr>受け付けました</h3>
+      <p class="text" style="margin:14px auto 0;max-width:34em">ありがとうございます。ご入力のメールアドレスに、受け付けのメールをお送りしました。内容を確かめて、担当からご連絡します。メールが届かないときは、<a href="mailto:info@bia-career.com">info@bia-career.com</a> までお知らせください。</p>
+    </div>
   </div>
 </section>
 
@@ -201,10 +237,11 @@
 </footer>
 
 <!-- 採用ページだけ：スマホの下のボタンは「エントリー」（ENTRY の区画へ） -->
-<div class="sticky-cta"><a class="btn btn-main" href="https://forms.gle/y8prBTsdwqu2tVwK9" data-entry="new" target="_blank" rel="noopener">エントリー<span class="sr">（応募フォームが新しいタブで開きます）</span></a></div>
+<div class="sticky-cta"><a class="btn btn-main" href="#entry" data-entry-go>エントリー</a></div>
 <script src="/assets/config.js"></script>
 <script src="/assets/site.js"></script>
 <script src="/assets/recruit-jobs.js"></script>
 <script src="/assets/recruit.js"></script>
+<script src="/assets/entry-form.js"></script>
 </body>
 </html>

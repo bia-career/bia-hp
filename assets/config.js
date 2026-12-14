@@ -19,9 +19,12 @@ window.HASHTAG_CONFIG = {
   // 予備の Google フォーム（2026-11 から使っていたもの）。自前のフォームで送れなかったときの案内にだけ使う（data-corp-contact）
   CORP_CONTACT_URL: 'https://docs.google.com/forms/d/e/1FAIpQLSdxHrxVS_SncdiXlNGNjn_Nxk2ewwiHd40cv8X9rzTHxWgQIA/viewform',
 
-  // 採用ページ（recruit.html）の「エントリー」の行き先。new＝新卒の方、career＝中途の方
-  // 募集職種のカードの「このポジションに応募する」・ヘッダーとスマホの下の「エントリー」も、ここを使う（新しいタブで開く）
-  // 今は Google フォーム（新卒・中途とも同じ）。あとで社内システム（人事の機能）に作り替える予定
+  // 採用ページのエントリーのフォームの送り先（2026-12-14）。ページの中の ENTRY のフォーム（assets/entry-form.js）が、ここへ JSON で送る
+  // Piqon が受け取って保存し、担当にメールで知らせ、送った方へ受け付けのメールを返す（Piqon 側は組 A が作る。項目は docs/HANDOFF.md「採用のエントリーのフォーム」）
+  // URL は組 A が決める（今は仮）。決まったらこの 1 行を書き換える。空（''）にすると、送るときに「送れませんでした（メール・Google フォームの案内）」を出す
+  RECRUIT_ENTRY_POST_URL: 'https://piqon.bia-career.com/api/public/recruit-entry',
+
+  // 予備の Google フォーム（2026-12-13 まで使っていた応募フォーム。新卒・中途とも同じ）。エントリーのフォームで送れなかったときの案内にだけ使う
   RECRUIT_ENTRY_URL: {
     new: 'https://forms.gle/y8prBTsdwqu2tVwK9',
     career: 'https://forms.gle/y8prBTsdwqu2tVwK9'

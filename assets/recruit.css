@@ -146,3 +146,12 @@ a.co-svc.rc-svc-link:hover .rc-svc-arw{transform:translateX(4px)}
   .rc-pnav a,.rc-plus::after,a.co-svc.rc-svc-link,.rc-svc-arw{transition:none}
   a.co-svc.rc-svc-link:hover,a.co-svc.rc-svc-link:hover .rc-svc-arw{transform:none}
 }
+
+/* エントリーのフォーム（2026-12-14）。見た目の部品は assets/form.css（お問い合わせと共通） */
+.rc-entry button.btn{font:inherit;font-size:18px;font-weight:700;cursor:pointer;transition:background .2s,color .2s}
+.rc-entry .btn[aria-pressed="false"]{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+.rc-entry .btn[aria-pressed="true"]{background:var(--navy);color:#fff;border:1.5px solid var(--navy)}
+.rc-entry-card{margin-top:24px;padding:28px 28px 32px;scroll-margin-top:90px}
+.rc-entry-card .cf2{margin-top:0}
+.rc-entry-card [data-for][hidden]{display:none}
+@media (max-width:767px){.rc-entry-card{padding:22px 16px 24px}}

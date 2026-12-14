@@ -1,12 +1,9 @@
 // 採用ページ（recruit.html）の動き。DESIGN-SPEC.md 12 章
 // 1. 募集職種のカード（assets/recruit-jobs.js の RECRUIT_JOBS から。多くても 3 件）
-// 2. エントリーの行き先（assets/config.js の RECRUIT_ENTRY_URL）
+// 2. エントリー：2026-12-14 からページの中のフォーム（assets/entry-form.js）。ここでは応募ボタンを作るだけ
 // 3. パソコンの右の目次：今読んでいる区画を青にする
 (function () {
   var cfg = window.HASHTAG_CONFIG || {};
-  var entry = cfg.RECRUIT_ENTRY_URL || {};
-  // 応募フォーム（新しいタブで開く）。設定が無いときはページの中の ENTRY へ
-  var urls = { '新卒': entry.new || entry.career || '#entry', '中途': entry.career || entry.new || '#entry' };
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
@@ -25,9 +22,10 @@
         // 詳しく見る：[見出し, 文] または [見出し, [箇条書き…]] を上から順に。古い形（{ work, want, … }）でも出る
         var d = j.detail || [];
         if (!Array.isArray(d)) d = [['仕事内容', d.work], ['求める人', d.want], ['給与', d.salary], ['勤務時間', d.hours], ['休日', d.holidays], ['福利厚生', d.benefits]];
-        var types = (j.types || []).filter(function (t) { return urls[t]; });
+        // 応募ボタン：ページの中のエントリーのフォームへ（区分と職種を選んだ状態にする。動きは assets/entry-form.js）
+        var types = (j.types || []).filter(function (t) { return t === '新卒' || t === '中途'; });
         var apply = types.map(function (t) {
-          return '<a class="btn btn-main" href="' + esc(urls[t]) + '" target="_blank" rel="noopener">' + (types.length > 1 ? esc(t) + 'で' : '') + 'このポジションに応募する<span class="sr">（応募フォームが新しいタブで開きます）</span></a>';
+          return '<a class="btn btn-main" href="#entry" data-entry-for="' + (t === '新卒' ? 'new' : 'career') + '" data-entry-job="' + esc(j.id || j.title) + '">' + (types.length > 1 ? esc(t) + 'で' : '') + 'このポジションに応募する</a>';
         }).join('');
         function cell(v) { return Array.isArray(v) ? '<ul>' + v.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : val(v); }
         return '<li class="card line rc-job">' +
@@ -53,11 +51,6 @@
     }
   }
 
-  // 2. エントリーのボタン（data-entry="new" / "career"）：ENTRY の 2 つ・ヘッダーとスマホの下の「エントリー」
-  document.querySelectorAll('a[data-entry]').forEach(function (a) {
-    var u = a.getAttribute('data-entry') === 'new' ? urls['新卒'] : urls['中途'];
-    if (u) a.href = u;
-  });
 
   // 3. 右の目次（1,100px 以上で見える）。区画（data-toc）のうち、画面の上から 35% の線を越えた最後のものを今の区画にする
   var toc = document.querySelector('.rc-toc');
