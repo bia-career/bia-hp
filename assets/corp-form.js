@@ -1,6 +1,6 @@
 // お問い合わせ（企業の方）のフォーム（C-547・2026-12-13）。送り先は Piqon（assets/config.js の CORP_INQUIRY_URL）
 // Piqon が受け取って保存し、担当にメールで知らせる。送る中身は JSON（項目は docs/HANDOFF.md「企業の方のフォーム」）
-// ボット対策：見えない欄（website）に何か入っていたら送らずに「受け付けました」を出す。開いてからの時間（elapsed_ms）も送り、Piqon 側で短すぎるものを断る
+// ボット対策は「捨てない・印を付ける」（2026-12-14 廣瀬さん：AI が代わりに送る問い合わせも受けたい）。見えない欄（website）と開いてからの時間（elapsed_ms）はそのまま Piqon に送り、Piqon が「ボットの疑い」の印を付けて保存する。速いだけでは断らない
 // 送れないときは画面の中にお知らせを出す（alert・confirm は使わない）。メール・Google フォームの案内つき
 (function () {
   var form = document.getElementById('corp-form');
@@ -68,9 +68,6 @@
     names.forEach(function (n) { if (!check(n) && !first) first = form.elements[n]; });
     if (first) { first.focus(); return; }
 
-    // 見えない欄に入力がある＝ボット。送らずに終わる
-    if (val('website')) { showDone(); return; }
-
     if (!url) { fail.hidden = false; return; }
 
     var body = {
@@ -82,7 +79,7 @@
       kind: val('kind'),
       message: val('message'),
       agree: true,
-      website: '',
+      website: val('website'),
       elapsed_ms: Date.now() - t0,
       page: location.pathname
     };
