@@ -22,8 +22,9 @@ Caddie（社内の CRM）とは別のリポジトリ・別の Netlify サイト�
 古い URL（`/about.html`・`/hashtag/about.html`（ハッシュタグとは → `/hashtag/#about`）・`/jobs.html`・`/job.html`・`/faq.html`・`/booking.html`・`/column.html` と拡張子なし）は `netlify.toml` で `/hashtag/…` に 301 転送（クエリはそのまま）
 
 - `assets/site.css` … 全ページの見た目（index.html と同じ部品）。`assets/site.js` … メニュー（≡・その他）
+- `assets/hashtag-c.css` … ハッシュタグのページ（/hashtag/ の下）だけの見た目「案 C」（2026-12。ロゴ C-1・コーラル／ライム。DESIGN-SPEC.md 19 章）。ロゴの「#」の形は `assets/hashtag-mark.svg`
 - `assets/jobs.js` … 求人の部品。`JOBS` の配列（今はすべて例）からカードと求人ページを描く。後で Caddie から同じ形で出す
-- `assets/` … 画像（波・アイコン・ロゴ・OGP・ファビコン）。`assets/logo/` は #hashtag のロゴの SVG（「hashtag」は JetBrains Mono 500 の輪郭）。`assets/fonts/` はロゴ用のフォント（JetBrains Mono 500・latin）とライセンス（OFL）
+- `assets/` … 画像（波・アイコン・ロゴ・OGP・ファビコン）。`assets/logo/` は前の #hashtag のロゴ（E）の SVG（「hashtag」は JetBrains Mono 500 の輪郭。2026-12 からサービスページは案 C）。`assets/fonts/` はフォントとライセンス（OFL）：JetBrains Mono 500（前のロゴ）、Unbounded 800・Dela Gothic One（案 C。使う文字の分だけ）
 - `sitemap.xml` … 切り替えたあとの住所（https://bia-career.com/…）で書いてある。`robots.txt` は仮の公開の間 Disallow のまま
 - 今は **仮の公開**：`robots.txt` と `netlify.toml` の `X-Robots-Tag` で検索に出さない
 

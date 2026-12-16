@@ -19,9 +19,6 @@ a{color:inherit}
 .hash{display:inline-block;flex:none}
 
 /* ロゴ（E：#hashtag） */
-.logo{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 22px;border-radius:999px;background:var(--navy);color:#fff;text-decoration:none}
-.logo .name{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:500;font-size:21.84px;letter-spacing:1px;line-height:1;margin-right:-.228em}
-.logo .caret{height:21px}
 
 /* 本人のハッシュタグ（例）：線だけの丸長方形 */
 .tag{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 16px;border-radius:999px;border:1.5px solid var(--navy);font-size:14px;font-weight:700;background:#fff}
@@ -59,8 +56,6 @@ section{padding:104px 0}
 .card.line{border:1px solid var(--line)}
 footer{background:var(--navy);color:#D5DDE4;padding:56px 0}
 footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-start}
-.logo-white{background:#fff;color:var(--navy)}
-.logo-white .caret{background:var(--caret-on-white)}
 .note{font-size:12px;color:var(--muted)}
 
 /* 今の BIA の波（wave.webp）を上下を反転して一番上に敷く */
@@ -218,28 +213,13 @@ body{background:var(--bg)}
 .filter-now{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:0 0 20px;font-weight:700}
 .filter-now a{font-weight:400;font-size:14px}
 
-/* ===== トップのオープニング（index.html だけ。assets/intro.js。docs/DESIGN-SPEC.md 11 章） =====
-   画面全体 #F4F6F8、真ん中に紺の丸長方形（空の入力欄）。中は白い「#」と水色のカーソルだけ。
-   大きさは em（丸長方形の文字の大きさ）で決め、ヘッダーのロゴ（48px の高さに 21px の文字）と同じ割合にする */
+/* ===== オープニングの覆い（ハッシュタグのトップ assets/intro.js・会社のトップ assets/intro-bia.js 共通）。DESIGN-SPEC.md 11 章・16 章 ===== */
 /* JS が描く前の覆い。何かあっても 3.5 秒で消える */
 html.intro-on body::before{content:"";position:fixed;inset:0;z-index:1000;background:#F4F6F8;animation:intro-safe 0s linear 3.5s forwards}
 @keyframes intro-safe{to{visibility:hidden}}
 .intro{position:fixed;inset:0;z-index:1000;background:#F4F6F8;opacity:1;transition:opacity .5s ease}
 .intro.intro-out{opacity:0}
-.intro-pill{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) scale(.94);opacity:0;
-  display:flex;align-items:center;gap:.381em;box-sizing:border-box;width:min(600px,86vw);height:96px;padding:0 1.0476em;border-radius:999px;background:#1D262E;color:#fff;
-  font-size:42px;transition:opacity .4s ease,transform .4s ease}
-.intro-in .intro-pill{opacity:1;transform:translate(-50%,-50%)}
-.intro-pill .hash{width:1.0476em;height:1.0476em;flex:none}
-.intro-name{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:500;font-size:1.04em;letter-spacing:.0476em;margin-right:-.228em;line-height:1;white-space:nowrap}
-.intro-name:empty{display:none}
-.intro-caret{display:inline-block;flex:none;width:.114em;height:1em;border-radius:2px;background:#6FD6E6}
-/* カーソルが約 1 秒で 2 回点滅 */
-.intro-blink .intro-caret{animation:caret .5s step-end 2}
-/* 左上のロゴへ 0.6 秒で小さくなりながら動く */
-.intro-fly .intro-pill{transition:left .6s cubic-bezier(.4,0,.2,1),top .6s cubic-bezier(.4,0,.2,1),width .6s cubic-bezier(.4,0,.2,1),height .6s cubic-bezier(.4,0,.2,1),
-  font-size .6s cubic-bezier(.4,0,.2,1),padding .6s cubic-bezier(.4,0,.2,1)}
-@media (max-width:767px){ .intro-pill{height:72px;font-size:31.5px} }
+/* 中身（ロゴ C-1）の見た目は assets/hashtag-c.css（2026-12 案 C。前の紺の丸長方形は消した） */
 @media (prefers-reduced-motion:reduce){ .intro,html.intro-on body::before{display:none} }
 
 /* ===== 6 つのポイントのアイコン：画面に入ったとき 1 回だけ「ぽん」と出る（DESIGN-SPEC.md 14 章。assets/site.js） ===== */
@@ -282,25 +262,8 @@ html.intro-on body::before{content:"";position:fixed;inset:0;z-index:1000;backgr
 .pick-link .btn{min-height:48px;padding:0 24px;font-size:14px;color:#fff}
 .no-jobs .btn{min-height:52px}
 
-/* ===== ハッシュタグのロゴ：/hashtag/ のファーストビュー（.ht-mark）と、ほかのページの見出しの上の小さな印（.ht-mini） =====
-   ヘッダーは全ページ BIA のロゴだけ（2026-11 案 A に決定）。#hashtag のロゴはここ。ヘッダーのロゴと同じ割合（高さ：文字 21.84：カーソル 21 ＝ 48：21.84：21） */
-.ht-mark{margin:0 0 20px}
-.ht-mark-logo{height:72px;padding:0 33px;gap:12px}
-.ht-mark-logo .hash{width:33px;height:33px}
-.ht-mark-logo .name{font-size:32.76px}
-.ht-mark-logo .caret{height:31.5px}
-.ht-mark-desc{margin:10px 0 0 8px;font-size:14px;font-weight:700;letter-spacing:1px;color:var(--navy)}
+/* ハッシュタグのページの見出しの上の小さなロゴ（中身は assets/hashtag-c.css の .htc-logo。2026-12 案 C） */
 .ht-mini{margin:0 0 14px}
-.ht-mini-logo{height:30px;padding:0 13px;gap:5px}
-.ht-mini-logo .hash{width:14px;height:14px}
-.ht-mini-logo .name{font-size:13.65px}
-.ht-mini-logo .caret{height:13.1px}
-@media (max-width:767px){
-  .ht-mark-logo{height:56px;padding:0 26px;gap:9px}
-  .ht-mark-logo .hash{width:26px;height:26px}
-  .ht-mark-logo .name{font-size:25.5px}
-  .ht-mark-logo .caret{height:24.5px}
-}
 
 /* ===== 「無料でキャリア相談」を一番目立つボタンに（ハッシュタグのページだけ。.btn-cta）2026-11 =====
    色は「水色 → 紫寄りの青」（サイトの波の色。廣瀬さんの決定）：#7FE3DC → #6FB6EA → #8A9AF2。文字は濃紺 #1D262E

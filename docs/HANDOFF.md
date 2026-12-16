@@ -106,6 +106,7 @@
 - PR #11 の答え：メニュー・フッターの「支援の流れ」を消し「ハッシュタグとは」1 つに。使っていない画像（flow1〜4.svg・recruit.svg・wave.webp）・CSS を消した（DESIGN-SPEC.md 17 章の 12）
 - PR #11 の答え：企業の方の問い合わせは Google フォーム（`assets/config.js` の `CORP_CONTACT_URL`）。/corp「お問い合わせフォーム」・/contact「フォームで相談する」。メールは補足に残す。/corp の作り直しは #11 のマージ後に main から新しいブランチで
 - 企業の方へ（/corp）を作り直し：営業資料をもとに、数字の帯・サービスの全体図・特徴・流れなど 9 ブロック。動くアイコン（`assets/corp.css`・`assets/corp.js`）。料金・旧サービス名は載せない（DESIGN-SPEC.md 18 章）
+- 2026-12：ハッシュタグのページ（/hashtag/ の下）だけ見た目を「案 C」に作り替え（新しいロゴ C-1・コーラル／ライム・黒のずらし影。`assets/hashtag-c.css`）。会社のページは青のまま（DESIGN-SPEC.md 19 章）
 
 ## 4. まだのこと
 

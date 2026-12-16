@@ -31,13 +31,12 @@ function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
 }
 function salaryText(j) { return '想定年収 ' + j.salaryMin + '〜' + j.salaryMax + '万円'; }
-function tagHtml(t, small) { return '<span class="tag"' + (small ? ' style="height:28px;font-size:12px"' : '') + '>#' + escapeHtml(t) + '</span>'; }
+// 求人にはハッシュタグを出さない（2026-12-13 C-540）。tags はデータに残っていても使わない（C-534 で Piqon の本物の求人に替える）
 
 // 求人のカード（一覧・トップの新着で使う 1 つの部品）
 function jobCard(j) {
   return '<a class="card line job-card" href="/hashtag/job.html?id=' + encodeURIComponent(j.id) + '">' +
     (j.example ? '<span class="ex">例</span>' : '') +
-    '<div class="job-tags">' + j.tags.map(function (t) { return tagHtml(t, true); }).join('') + '</div>' +
     '<p class="job-title">' + escapeHtml(j.title) + '</p>' +
     '<p class="note" style="margin:0">' + escapeHtml(j.area) + '・' + salaryText(j) + '</p>' +
     '</a>';
@@ -53,14 +52,12 @@ function renderJobDetail(el, jobs) {
   el.innerHTML =
     '<div class="job-head">' + (j.example ? '<span class="ex">例（見本の求人です）</span>' : '') +
     '<p class="note" style="margin:0">' + escapeHtml(j.company) + '</p>' +
-    '<h2>' + escapeHtml(j.title) + '</h2>' +
-    '<div class="tag-box">' + j.tags.map(function (t) { return tagHtml(t); }).join('') + '</div></div>' +
+    '<h2>' + escapeHtml(j.title) + '</h2></div>' +
     '<dl class="job-dl">' +
     '<dt>仕事内容</dt><dd>' + escapeHtml(j.description) + '</dd>' +
     '<dt>給与</dt><dd>' + salaryText(j) + (j.example ? '（例）' : '') + '</dd>' +
     '<dt>勤務地</dt><dd>' + escapeHtml(j.place) + '</dd>' +
     '<dt>休日・休暇</dt><dd>' + escapeHtml(j.holidays) + '</dd>' +
-    '<dt>この仕事のハッシュタグ</dt><dd><div class="tag-box">' + j.tags.map(function (t) { return tagHtml(t, true); }).join('') + '</div></dd>' +
     '</dl>' +
     '<div class="job-cta"><a class="btn btn-main btn-cta" href="/hashtag/booking.html?from=job" data-booking="job">この求人について相談する</a><a class="btn btn-sub" href="/hashtag/jobs.html">求人一覧へ</a></div>';
 }
@@ -75,20 +72,9 @@ function noJobsHtml(from) {
     '<p style="margin:16px 0 0"><a class="btn btn-main btn-cta" href="' + escapeHtml(bookingHref(from)) + '" data-booking="' + escapeHtml(from) + '">無料でキャリア相談する</a></p></div>';
 }
 
-// 求人一覧のページ：?tag=○○ があれば、そのハッシュタグの求人だけ出す
+// 求人一覧のページ：全部の求人を出す（ハッシュタグでの絞り込みは 2026-12-13 C-540 でなくした。ハッシュタグは求職者の叶えたい未来の言葉で、求人には付けない）
 function renderJobsPage(el, jobs) {
-  var tag = new URLSearchParams(location.search).get('tag');
-  var list = tag ? jobs.filter(function (j) { return j.tags.indexOf(tag) >= 0; }) : jobs;
-  document.querySelectorAll('.tag-btn[data-tag]').forEach(function (b) {
-    var on = b.getAttribute('data-tag') === tag;
-    b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    b.setAttribute('href', on ? '/hashtag/jobs.html' : '/hashtag/jobs.html?tag=' + encodeURIComponent(b.getAttribute('data-tag')));
-  });
-  var now = document.getElementById('filter-now');
-  if (now && tag) {
-    now.hidden = false;
-    now.innerHTML = '<span>#' + escapeHtml(tag) + ' の求人（' + list.length + '件）</span><a href="/hashtag/jobs.html">絞り込みを外す</a>';
-  }
+  var list = jobs;
   if (!list.length) { el.innerHTML = noJobsHtml('jobs-empty'); return; }
   renderJobList(el, list);
 }

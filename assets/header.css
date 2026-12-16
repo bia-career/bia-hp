@@ -109,12 +109,8 @@
 
 /* ===== 2 種類のヘッダー（2026-11 のサイトの組み替え。DESIGN-SPEC.md 16 章） =====
    会社のページ（.hd-co）：BIA のロゴ・SERVICE ▼（ハッシュタグ・企業の方へ）・ABOUT US・RECRUIT・お問い合わせ
-   ハッシュタグのページ（.hd-ht）：#hashtag のロゴ・日本語のメニュー 4 つ・無料でキャリア相談・「運営：株式会社ビア」 */
+   ハッシュタグのページ（.hd-ht）：見た目は assets/hashtag-c.css（2026-12 案 C：ハッシュタグのロゴ・日本語のメニュー・無料でキャリア相談・「運営 BIA」の札） */
 .hd-top.hd-ja{font-family:"Noto Sans JP",sans-serif;font-weight:700;letter-spacing:0;text-transform:none}
-.hd-op{display:none}
-@media (max-width:959px){
-  .hd-op{display:block;margin:10px 4px 2px;padding:10px;text-align:center;font-size:13px;font-weight:700;color:var(--hd-navy);text-decoration:none}
-}
 
 /* 会社のページのフッター（BIA） */
 .ft-co .ft-bia{display:inline-block}
