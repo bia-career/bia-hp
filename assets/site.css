@@ -115,6 +115,8 @@ section:has(.sec-head.center) .wrap{text-align:center}
 .filters{display:flex;flex-wrap:wrap;gap:16px 20px;align-items:flex-end;background:var(--bg2);border-radius:24px;padding:20px 24px}
 .filters label{display:grid;gap:6px;font-size:13px;font-weight:700}
 .filters select{font:inherit;font-weight:400;height:44px;min-width:160px;padding:0 14px;border:1px solid #DBE5EC;border-radius:12px;background:#fff;color:var(--ink)}
+.filters[hidden]{display:none}
+.grid.is-empty{grid-template-columns:1fr}
 .filter-tags{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .filter-label{font-size:13px;font-weight:700;width:100%}
 .tag-btn{font:inherit;font-size:14px;font-weight:700;color:var(--navy);cursor:pointer}
@@ -157,6 +159,8 @@ body{background:var(--bg)}
 .alt{background:transparent}
 .card,.faq details,.typing-card,.job-dl,.filters{background:#fff}
 .filters select{background:#fff}
+.filters[hidden]{display:none}
+.grid.is-empty{grid-template-columns:1fr}
 /* 2. 大見出しの「#」はグラデーションの文字 */
 .g-hash{background:var(--grad-hash);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding-right:.04em}
 /* 3. 大きな英字の見出し＋小さな日本語＋→ の丸いボタン */
