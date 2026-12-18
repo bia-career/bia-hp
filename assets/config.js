@@ -3,6 +3,10 @@
 window.HASHTAG_CONFIG = {
   BOOKING_URL: 'https://piqon.bia-career.com/book?ch=hp',
 
+  // 求人の読み込み先（2026-12-13 C-534）。Piqon の公開の口。Piqon の求人ページの「掲載」→「ホームページ」を「掲載中」にした求人だけが出る
+  // 0 件・読めないときは「非公開の求人も含めて、面談でご紹介します」と相談のボタン（assets/jobs.js）
+  JOBS_URL: 'https://piqon.bia-career.com/api/public/hp-jobs',
+
   // LINE の相談の行き先（1 か所）。ホームページ専用の経路（2026-11）
   // リンクに data-line を付けると、ここの URL になる（相談の帯・よくある質問の答えの中）
   LINE_URL: 'https://lin.ee/qq1v7gG',
